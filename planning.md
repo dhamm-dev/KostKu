@@ -155,6 +155,7 @@ Pemesanan:  menunggu_respon ──(pemilik setuju)──► menunggu_pembayaran
 - Tulis kode sederhana dan mudah dibaca pemula. Beri komentar singkat berbahasa Indonesia pada logika penting.
 - Buat satu commit Git per part dengan pesan `part-N: ringkasan singkat`.
 - Beri tahu pengguna langkah untuk mencoba hasilnya di browser.
+- Pengecualian Part 0: karena commit awal sudah diunggah sebelum review, perbaikan hasil review boleh dicatat dalam satu commit susulan tanpa mengubah riwayat commit awal. Part berikutnya tetap memakai satu commit per part.
 
 ### DON'T
 
@@ -165,7 +166,7 @@ Pemesanan:  menunggu_respon ──(pemilik setuju)──► menunggu_pembayaran
 - **Jangan** menginstal paket Composer atau NPM selain yang tercantum di bagian 5 tanpa izin.
 - **Jangan** membuat fitur yang tidak ada di daftar use case, termasuk: pembayaran online/payment gateway, chat, notifikasi email atau WhatsApp, peta interaktif, favorit/wishlist, laporan atau grafik, API REST, multi-bahasa, mode gelap, ekspor data, dan pemulihan kata sandi.
 - **Jangan** mendaftarkan admin lewat form registrasi.
-- **Jangan** memakai `sudo`, dan jangan membuat atau mengubah user maupun kata sandi database.
+- **Jangan** jangan membuat atau mengubah user maupun kata sandi database.
 - **Jangan** menyimpan kata sandi tanpa hash, dan jangan menaruh rahasia (`.env`, kunci) ke Git.
 - **Jangan** menulis query mentah dengan input pengguna. Gunakan Eloquent atau query builder.
 - **Jangan** menaruh logika bisnis di file Blade. Letakkan di controller atau model.
@@ -276,6 +277,7 @@ Format tiap part: tujuan, use case, file yang boleh disentuh, checklist selesai,
 **Tujuan:** proyek Laravel berjalan di XAMPP dengan Bootstrap 5 dan AdminLTE siap dipakai.
 
 **Dikerjakan**
+- Sesuaikan `.env.example` dengan konfigurasi lokal Part 0 tanpa memasukkan rahasia. Pastikan setup tidak mengganti `APP_KEY` yang sudah terisi, tidak menjalankan migration, dan tidak memerlukan NPM atau Vite.
 - Proyek Laravel **sudah dibuat oleh pengguna** di folder kerja ini (`composer create-project laravel/laravel .`). AI tidak membuat proyek baru dan tidak membuat subfolder. Periksa bahwa `artisan` dan `composer.json` ada di akar folder.
 - Database memakai **MariaDB XAMPP yang sudah dinyalakan pengguna** (`sudo /opt/lampp/lampp start`). AI tidak menyalakannya. Jika koneksi ditolak, berhenti dan minta pengguna menyalakannya.
 - Buat database `kostku` sendiri dengan user bawaan `root` (tanpa kata sandi), memakai jalur lengkap karena `mysql` di terminal pengguna hanya alias:
@@ -286,8 +288,7 @@ Format tiap part: tujuan, use case, file yang boleh disentuh, checklist selesai,
 - Buat halaman uji sederhana "KOSTKU berjalan" di rute `/`.
 - Inisialisasi Git, buat `.gitignore`, `README.md` berisi versi PHP/Laravel dan langkah menjalankan.
 
-**Boleh disentuh:** `.env`, `README.md`, `routes/web.php`, `public/assets`, `resources/views/welcome.blade.php`, '.gitignore' (atau halaman uji).
-
+**Boleh disentuh:** `.env`, `.gitignore`, `README.md`, `routes/web.php`, `public/assets`, `resources/views/welcome.blade.php` (atau halaman uji), `package.json`, `resources/css/app.css`, `vite.config.js`, `composer.json`, '.env.example'.
 **Checklist**
 - [ ] Akar folder berisi `artisan`, `composer.json`, `planning.md`, `AGENTS.md`, dan `.opencode`
 - [ ] `php artisan serve` atau XAMPP membuka halaman uji tanpa error
@@ -559,7 +560,7 @@ Proyek ini memakai empat agen di `.opencode/agents`. Panduan lengkap ada di `PAN
 | `kost-ajar` | Menjelaskan konsep dan kode untuk pemula |
 
 Alur tiap part: `kost-plan` → `kost-build` → tes di browser → `kost-review` → pengguna mencentang papan kemajuan dan commit → sesi baru untuk part berikutnya.
-
+Perubahan `planning.md` yang dibuat pengguna boleh disertakan dalam commit setelah diperiksa. Reviewer melaporkan perubahan tersebut, tetapi tidak otomatis menandainya sebagai pelanggaran agen.
 Prompt yang disarankan:
 
 > **kost-plan:** Rencanakan Part N.
