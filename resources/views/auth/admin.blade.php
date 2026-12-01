@@ -1,11 +1,8 @@
-@extends('auth.layout')
+@extends('layouts.admin')
 
 @section('judul', 'Dasbor Admin')
 
 @section('isi')
     <h1 class="h3">Dasbor Admin</h1>
-    <form method="POST" action="{{ route('logout') }}">
-        @csrf
-        <button type="submit" class="btn btn-outline-secondary mt-3">Keluar</button>
-    </form>
+    <p class="text-body-secondary">Menu administrasi akan tersedia sesuai tahap pembangunan.</p>
 @endsection

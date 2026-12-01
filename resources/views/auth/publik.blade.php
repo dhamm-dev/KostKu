@@ -1,9 +1,10 @@
-@extends('auth.layout')
+@extends('layouts.publik')
 
 @section('judul', 'Beranda')
 
 @section('isi')
-    <h1 class="h3">KOSTKU</h1>
-    <p>Halaman publik sedang disiapkan.</p>
-    <p><a href="{{ route('login') }}">Masuk</a> atau <a href="{{ route('registrasi') }}">Daftar</a></p>
+    <section class="publik-intro">
+        <h1>Temukan kost untuk masa kuliahmu.</h1>
+        <p>Halaman pencarian kost sedang disiapkan. Masuk atau daftar untuk menggunakan KOSTKU.</p>
+    </section>
 @endsection

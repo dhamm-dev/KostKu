@@ -1,0 +1,47 @@
+.publik {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    background: #fbf5ef;
+    color: #26170f;
+}
+
+.publik-header { border-bottom: 1px solid #dfd0c4; }
+.publik-nav { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 5rem; }
+.publik-brand { color: #26170f; font-weight: 800; font-size: 1.35rem; text-decoration: none; letter-spacing: .04em; }
+.publik-nav-actions { display: flex; align-items: center; flex-wrap: wrap; gap: .75rem; justify-content: flex-end; }
+.publik-brand, .publik-login, .publik-nav-actions .btn { display: inline-flex; align-items: center; justify-content: center; min-width: 44px; min-height: 44px; }
+.publik-login { color: #26170f; font-weight: 600; padding: .65rem .5rem; }
+.publik-nama { overflow-wrap: anywhere; }
+.btn-kostku { background: #302017; border: 1px solid #302017; color: #fff; }
+.btn-kostku:hover, .btn-kostku:focus-visible { background: #513426; border-color: #513426; color: #fff; }
+.btn-kostku-outline { border: 1px solid #302017; color: #302017; }
+.btn-kostku-outline:hover, .btn-kostku-outline:focus-visible { background: #302017; color: #fff; }
+.publik-main { flex: 1; padding-top: 4rem; padding-bottom: 5rem; }
+.publik-footer { border-top: 1px solid #dfd0c4; padding: 1.5rem 0; font-weight: 700; }
+.publik-footer span { font-weight: 400; margin-left: .75rem; }
+.publik-intro { max-width: 45rem; }
+.publik-intro h1 { font-size: clamp(2.2rem, 5vw, 4rem); font-weight: 800; line-height: 1.1; }
+.publik-intro p { max-width: 36rem; font-size: 1.1rem; line-height: 1.6; }
+.kartu-kost { border-color: #dfd0c4; overflow: hidden; }
+.kartu-kost-foto, .kartu-kost-kosong { aspect-ratio: 8 / 5; object-fit: cover; }
+.kartu-kost-kosong { display: grid; place-items: center; background: #e7d7ca; color: #4a3124; }
+.kartu-kost .card-footer a { display: inline-flex; align-items: center; min-width: 44px; min-height: 44px; }
+.app-sidebar .sidebar-brand { min-height: 4rem; }
+.app-sidebar .nav-link.active { background-color: #493024; color: #fff; }
+.app-header .container-fluid { flex-wrap: nowrap; }
+.dasbor-nama { min-width: 0; overflow-wrap: anywhere; }
+.dasbor-keluar { flex-shrink: 0; padding-left: .75rem; }
+@media (max-width: 991.98px) {
+    .app-sidebar.offcanvas-lg { left: 0; margin-left: 0; z-index: 1045; }
+}
+button, a[href] { cursor: pointer; }
+button:disabled { cursor: not-allowed; }
+button:focus-visible, a:focus-visible { outline: 3px solid #a35826; outline-offset: 3px; }
+
+@media (max-width: 575.98px) {
+    .publik-nav { padding-top: .75rem; padding-bottom: .75rem; }
+    .publik-nav-actions { gap: .4rem; }
+    .publik-main { padding-top: 2.5rem; padding-bottom: 3rem; }
+    .publik-footer span { display: block; margin: .25rem 0 0; }
+}
