@@ -100,6 +100,17 @@ Delapan tabel. Nama tabel dan kolom **tidak boleh diubah, ditambah, atau dihapus
 
 **ulasan**: `id_ulasan` PK; `id_pemesanan` FK→pemesanan (unik, satu pemesanan satu ulasan); `id_pengguna` FK→pengguna; `id_kost` FK→kost; `nilai` TINYINT; `komentar` TEXT; `dibuat_pada` TIMESTAMP
 
+### Ketentuan migration
+
+- Semua primary key berupa satu kolom ID menggunakan INT UNSIGNED dan auto increment.
+- Setiap foreign key menggunakan tipe yang cocok dengan ID yang dirujuk.
+- `kost_fasilitas` tetap memakai primary key gabungan `id_kost` dan `id_fasilitas`, tanpa ID baru.
+- Penghapusan data induk dan perubahan ID ditolak jika masih dirujuk oleh data lain.
+- Kolom yang boleh NULL: `pengguna.foto_profil`, `pengajuan_survei.catatan`, `pemesanan.bukti_pembayaran`, dan `fasilitas.ikon`.
+- `kost.deskripsi`, `pengguna.nomor_telepon`, dan `ulasan.komentar` wajib diisi.
+- Kolom status dan `foto_utama` tidak memiliki nilai bawaan database; aplikasi atau seeder wajib mengisi nilainya.
+- Kolom `dibuat_pada` memakai CURRENT_TIMESTAMP sebagai nilai bawaan database.
+
 ### Relasi
 
 pengguna 1:N kost, pengajuan_survei, pemesanan, ulasan · kost 1:N foto_kost, pengajuan_survei, pemesanan, ulasan · kost N:M fasilitas (lewat kost_fasilitas) · pemesanan 1:1 ulasan.
@@ -110,7 +121,7 @@ pengguna 1:N kost, pengajuan_survei, pemesanan, ulasan · kost 1:N foto_kost, pe
 |---|---|
 | `pengguna.peran` | `admin`, `mahasiswa`, `pemilik` |
 | `kost.kategori` | `putra`, `putri`, `campur` |
-| `kost.status_kost` | `menunggu`, `terverifikasi`, `ditolak` |
+| `kost.status_kost` | `menunggu`, `terverifikasi`, `ditolak`, `nonaktif` |
 | `pengajuan_survei.status_pengajuan` | `menunggu`, `disetujui`, `ditolak` |
 | `pemesanan.status_pemesanan` | `menunggu_respon`, `menunggu_pembayaran`, `menunggu_validasi`, `dibayar`, `ditolak` |
 
@@ -119,7 +130,8 @@ pengguna 1:N kost, pengajuan_survei, pemesanan, ulasan · kost 1:N foto_kost, pe
 ```
 Kost:       menunggu ──(admin verifikasi)──► terverifikasi
                      └─(admin tolak)───────► ditolak
-
+            terverifikasi ──(pemilik nonaktifkan)──► nonaktif
+            nonaktif ──(pemilik minta aktivasi)────► menunggu
 Survei:     menunggu ──(pemilik)──► disetujui | ditolak
 
 Pemesanan:  menunggu_respon ──(pemilik setuju)──► menunggu_pembayaran
@@ -264,7 +276,7 @@ Nilai bawaan hanya dipakai jika pengguna menjawab "pakai bawaan".
 | K2 | Kapan `kamar_tersedia` berkurang? | Berkurang 1 saat status menjadi `dibayar` |
 | K3 | Nominal DP tidak ada di PDM. Apakah perlu kolom `jumlah_dp`? | Tidak ada kolom. Mahasiswa hanya mengunggah bukti, nominal tidak dicatat sistem |
 | K4 | Setelah kost terverifikasi, apakah perubahan data oleh pemilik perlu verifikasi ulang? | Tidak perlu |
-| K5 | Pemilik boleh menghapus kost yang sudah punya pemesanan? | Tidak boleh. Hanya bisa mengatur `kamar_tersedia` menjadi 0 |
+| K5 | Apakah kost boleh dihapus? | Kost tidak dihapus. Pemilik dapat menonaktifkan kost yang terverifikasi. Untuk mengaktifkannya kembali, pemilik mengajukan aktivasi dan status kembali menjadi `menunggu` untuk diperiksa admin. |
 
 ---
 
@@ -290,13 +302,13 @@ Format tiap part: tujuan, use case, file yang boleh disentuh, checklist selesai,
 
 **Boleh disentuh:** `.env`, `.gitignore`, `README.md`, `routes/web.php`, `public/assets`, `resources/views/welcome.blade.php` (atau halaman uji), `package.json`, `resources/css/app.css`, `vite.config.js`, `composer.json`, '.env.example'.
 **Checklist**
-- [ ] Akar folder berisi `artisan`, `composer.json`, `planning.md`, `AGENTS.md`, dan `.opencode`
-- [ ] `php artisan serve` atau XAMPP membuka halaman uji tanpa error
-- [ ] Database `kostku` ada dan koneksi Laravel berhasil melalui query `SELECT DATABASE()`
-- [ ] `.env` memakai `DB_USERNAME=root` dengan kata sandi kosong, tanpa user database baru
-- [ ] Aset Bootstrap dan AdminLTE termuat
-- [ ] Versi PHP dan Laravel tercatat di README
-- [ ] Commit `part-0`
+- [x] Akar folder berisi `artisan`, `composer.json`, `planning.md`, `AGENTS.md`, dan `.opencode`
+- [x] `php artisan serve` atau XAMPP membuka halaman uji tanpa error
+- [x] Database `kostku` ada dan koneksi Laravel berhasil melalui query `SELECT DATABASE()`
+- [x] `.env` memakai `DB_USERNAME=root` dengan kata sandi kosong, tanpa user database baru
+- [x] Aset Bootstrap dan AdminLTE termuat
+- [x] Versi PHP dan Laravel tercatat di README
+- [x] Commit `part-0`
 
 **Larangan khusus:** jangan menjalankan `composer create-project`, jangan menginstal starter kit autentikasi, jangan membuat tabel, jangan memakai `sudo`, dan jangan membuat atau mengubah user atau kata sandi database.
 
@@ -312,7 +324,7 @@ Format tiap part: tujuan, use case, file yang boleh disentuh, checklist selesai,
 - Delapan model dengan `$table`, `$primaryKey`, `$fillable`, dan relasi (`belongsTo`, `hasMany`, `belongsToMany` untuk fasilitas).
 - Seeder: 1 akun admin, daftar fasilitas awal (misalnya AC, Wi-Fi, kamar mandi dalam, kasur, lemari), dan data contoh secukupnya (2 pemilik, 2 mahasiswa, 3 kost).
 
-**Boleh disentuh:** `database/migrations`, `database/seeders`, `database/factories` (hanya untuk menghapus bawaan), `app/Models`.
+**Boleh disentuh:** `database/migrations`, `database/seeders`, `database/factories` (hanya untuk menghapus bawaan), `app/Models`, `config/auth.php`.
 
 **Checklist**
 - [ ] `php artisan migrate:fresh --seed` berhasil tanpa error
@@ -402,6 +414,9 @@ Format tiap part: tujuan, use case, file yang boleh disentuh, checklist selesai,
 - Daftar kost milik pemilik beserta badge status.
 - Ubah data kost, ubah `kamar_tersedia`, tambah dan hapus foto. `kamar_tersedia` tidak boleh melebihi `jumlah_kamar` atau kurang dari 0.
 - Keputusan K4 dan K5 mengikuti jawaban pengguna.
+- Setiap kost wajib memiliki minimal satu fasilitas. Jika semua pilihan fasilitas kosong, penyimpanan ditolak dengan pesan validasi berbahasa Indonesia. Aturan ini diperiksa di server.
+- Kost tidak dapat dihapus. Pemilik hanya dapat menonaktifkan kost miliknya yang berstatus `terverifikasi`; status berubah menjadi `nonaktif`.
+- Pemilik dapat meminta aktivasi kembali kost miliknya yang `nonaktif`; status berubah menjadi `menunggu` untuk diperiksa admin.
 
 **Boleh disentuh:** `Pemilik/KostController`, `resources/views/pemilik/kost`, `routes/web.php`.
 
@@ -410,6 +425,9 @@ Format tiap part: tujuan, use case, file yang boleh disentuh, checklist selesai,
 - [ ] Foto tersimpan di `storage/app/public` dan tampil
 - [ ] Validasi tipe dan ukuran foto
 - [ ] Kost baru berstatus `menunggu`
+- [ ] Pemilik hanya dapat menonaktifkan dan meminta aktivasi kembali untuk kost miliknya.
+- [ ] Perubahan status hanya mengikuti `terverifikasi` → `nonaktif` → `menunggu`.
+- [ ] Penyimpanan kost tanpa fasilitas ditolak dengan pesan yang jelas.
 - [ ] Commit `part-5`
 
 ---
@@ -418,13 +436,16 @@ Format tiap part: tujuan, use case, file yang boleh disentuh, checklist selesai,
 
 **Use case:** Verifikasi properti baru.
 
-**Dikerjakan:** daftar kost berstatus `menunggu`, halaman tinjau (data, foto, fasilitas), tombol verifikasi (`terverifikasi`) dan tolak (`ditolak`).
+**Dikerjakan:**
+- daftar kost berstatus `menunggu`, halaman tinjau (data, foto, fasilitas), tombol verifikasi (`terverifikasi`) dan tolak (`ditolak`).
+- Permintaan aktivasi kembali berstatus `menunggu` diperiksa melalui proses verifikasi yang sama dengan properti baru.
 
 **Boleh disentuh:** `Admin/VerifikasiKostController`, `resources/views/admin/verifikasi`, `routes/web.php`.
 
 **Checklist**
 - [ ] Hanya admin yang bisa mengakses
 - [ ] Status berubah sesuai alur dan terlihat di daftar kost pemilik
+- [ ] Aktivasi kembali baru berlaku setelah admin memverifikasi kost yang berstatus `menunggu`.
 - [ ] Commit `part-6`
 
 ---
@@ -437,7 +458,8 @@ Format tiap part: tujuan, use case, file yang boleh disentuh, checklist selesai,
 - Halaman beranda publik dengan pencarian (nama atau alamat) dan penyaring: kategori, rentang harga, `jarak_km`, fasilitas, hanya yang kamarnya tersedia.
 - Hasil berupa `kartu-kost` dengan pagination.
 - Halaman detail: foto, deskripsi, harga, kategori, fasilitas, kamar tersedia, ulasan, dan tombol menuju survei dan pesan (tombol boleh belum aktif).
-- Hanya kost `terverifikasi` yang tampil. Pencarian dan detail boleh dilihat tanpa login.
+- Kost `terverifikasi` dan `nonaktif` dapat tampil pada pencarian dan detail publik. Pencarian dan detail boleh dilihat tanpa login. Tampilkan penanda yang jelas untuk kost `nonaktif`.
+- Kost `menunggu` dan `ditolak` tidak tampil pada pencarian maupun detail publik.
 
 **Boleh disentuh:** `Mahasiswa/KostController`, `resources/views/mahasiswa/kost`, `routes/web.php`, komponen `kartu-kost`.
 
@@ -445,6 +467,7 @@ Format tiap part: tujuan, use case, file yang boleh disentuh, checklist selesai,
 - [ ] Kost `menunggu` dan `ditolak` tidak bisa muncul, termasuk lewat URL langsung
 - [ ] Setiap penyaring berfungsi sendiri dan saat digabung
 - [ ] Tampilan nyaman di ponsel
+- [ ] Kost `nonaktif` dapat dicari dan dilihat, dengan penanda status yang jelas.
 - [ ] Commit `part-7`
 
 ---
@@ -477,6 +500,7 @@ Format tiap part: tujuan, use case, file yang boleh disentuh, checklist selesai,
 **Dikerjakan**
 - Mahasiswa: form `tanggal_mulai` dan `durasi_bulan`. `total_biaya` dihitung server. Status awal `menunggu_respon`. Pesan ditolak jika `kamar_tersedia` = 0.
 - Pemilik melihat pemesanan untuk kost miliknya, menyetujui (`menunggu_pembayaran`) atau menolak (`ditolak`).
+- Kost `nonaktif` tidak menerima pemesanan baru. Penolakan harus tetap berlaku jika permintaan dikirim langsung tanpa melalui halaman.
 - Tampilkan daftar pemesanan mahasiswa dengan badge status (halaman detail status disempurnakan di Part 10).
 
 **Boleh disentuh:** `Mahasiswa/PemesananController`, `Pemilik/PemesananController`, `resources/views/mahasiswa/pemesanan`, `resources/views/pemilik/pemesanan`, `routes/web.php`.
@@ -485,6 +509,7 @@ Format tiap part: tujuan, use case, file yang boleh disentuh, checklist selesai,
 - [ ] `total_biaya` benar dan tidak bisa dimanipulasi dari form
 - [ ] Kost penuh tidak bisa dipesan
 - [ ] Pemilik hanya menanggapi pemesanan untuk kost miliknya
+- [ ] Pemesanan baru untuk kost `nonaktif` ditolak.
 - [ ] Commit `part-9`
 
 ---
