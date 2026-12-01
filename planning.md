@@ -110,6 +110,9 @@ Delapan tabel. Nama tabel dan kolom **tidak boleh diubah, ditambah, atau dihapus
 - `kost.deskripsi`, `pengguna.nomor_telepon`, dan `ulasan.komentar` wajib diisi.
 - Kolom status dan `foto_utama` tidak memiliki nilai bawaan database; aplikasi atau seeder wajib mengisi nilainya.
 - Kolom `dibuat_pada` memakai CURRENT_TIMESTAMP sebagai nilai bawaan database.
+- `pengguna.email` harus unik di database.
+- Sebelum unique index ditambahkan pada database yang sudah ada, periksa email ganda secara baca-saja.
+- Jika ada email ganda, hentikan proses dan laporkan email, ID akun, peran, serta jumlah data terkait tanpa menampilkan kata sandi. Tunggu keputusan pengguna sebelum mengubah atau menghapus data.
 
 ### Relasi
 
@@ -213,8 +216,9 @@ Blade adalah HTML biasa dengan beberapa tanda tambahan. File-nya berakhiran `.bl
 | `@foreach ... @endforeach` | Ulang untuk setiap data |
 | `@extends('layouts.app')` | Pakai layout induk |
 | `@section('isi') ... @endsection` | Isi bagian layout |
+| `@yield('isi')` | Tempat menampilkan isi dari `@section('isi')` pada layout induk |
 
-Aturan untuk AI: gunakan hanya tanda di atas ditambah `@csrf`, `@auth`, `@include`, dan komponen Blade sederhana. Jangan membuat Blade yang rumit.
+Aturan untuk AI: gunakan hanya tanda di atas ditambah `@csrf`, `@auth`, `@include`, `@yield`, dan komponen Blade sederhana. Jangan membuat Blade yang rumit.`@yield`,
 
 ---
 
@@ -350,8 +354,12 @@ Format tiap part: tujuan, use case, file yang boleh disentuh, checklist selesai,
 - Logout.
 - `PeranMiddleware` dan pengalihan setelah login: admin ke `/admin`, pemilik ke `/pemilik`, mahasiswa ke `/`.
 - Tiga halaman dasbor kosong sebagai tempat penampung (tulisan "Dasbor Admin/Pemilik") untuk menguji akses.
+- Registrasi mewajibkan nama, email, nomor telepon, kata sandi, dan peran. Email harus unik dan kata sandi minimal 5 karakter.
+- Tambahkan unique index pada `pengguna.email` melalui migration baru setelah pemeriksaan data. Validasi registrasi tetap dilakukan di server; kegagalan akibat email duplikat ditampilkan dengan pesan berbahasa Indonesia.
+- Halaman dasbor sementara untuk pengujian peran ditempatkan di `resources/views/auth`; tujuan mahasiswa menggunakan rute `/`.
+- Rute `/` menampilkan halaman publik sementara dengan tautan masuk dan daftar untuk tamu. Mahasiswa yang sudah login melihat dasbor mahasiswa sementara di `/`; admin dan pemilik yang membuka `/` diarahkan ke dasbor perannya.
 
-**Boleh disentuh:** `app/Http/Controllers/Auth`, `app/Http/Middleware`, `config/auth.php`, `bootstrap/app.php`, `routes/web.php`, `resources/views/auth`.
+**Boleh disentuh:** `app/Http/Controllers/Auth`, `app/Http/Middleware`, `config/auth.php`, `bootstrap/app.php`, `routes/web.php`, `resources/views/auth`, 'database/migrations'.
 
 **Checklist**
 - [ ] Mahasiswa dan pemilik bisa registrasi, admin tidak
