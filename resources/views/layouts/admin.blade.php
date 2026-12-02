@@ -31,8 +31,8 @@
             <nav aria-label="Menu berdasarkan peran">
                 <ul class="nav nav-pills flex-column gap-1">
                     @if (auth()->user()->peran === 'admin')
-                        <li class="nav-item"><a class="nav-link active" href="{{ url('/admin') }}">Dasbor</a></li>
-                        <li class="nav-item"><span class="nav-link text-body-secondary">Kelola fasilitas <small>(belum tersedia)</small></span></li>
+                        <li class="nav-item"><a class="nav-link @if (request()->is('admin')) active @endif" href="{{ url('/admin') }}" @if (request()->is('admin')) aria-current="page" @endif>Dasbor</a></li>
+                        <li class="nav-item"><a class="nav-link @if (request()->is('admin/fasilitas*')) active @endif" href="{{ route('admin.fasilitas.index') }}" @if (request()->is('admin/fasilitas*')) aria-current="page" @endif>Kelola fasilitas</a></li>
                         <li class="nav-item"><span class="nav-link text-body-secondary">Verifikasi kost <small>(belum tersedia)</small></span></li>
                         <li class="nav-item"><span class="nav-link text-body-secondary">Validasi bukti DP <small>(belum tersedia)</small></span></li>
                     @else

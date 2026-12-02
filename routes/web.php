@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\Admin\FasilitasController;
 use App\Http\Controllers\Auth\AuthController;
 use Illuminate\Support\Facades\Route;
 
@@ -26,3 +27,7 @@ Route::middleware('guest')->group(function () {
 Route::post('/logout', [AuthController::class, 'logout'])->middleware('auth')->name('logout');
 Route::view('/admin', 'auth.admin')->middleware(['auth', 'peran:admin']);
 Route::view('/pemilik', 'auth.pemilik')->middleware(['auth', 'peran:pemilik']);
+
+Route::middleware(['auth', 'peran:admin'])->prefix('admin')->name('admin.')->group(function () {
+    Route::resource('fasilitas', FasilitasController::class)->parameters(['fasilitas' => 'fasilitas'])->except(['show']);
+});
