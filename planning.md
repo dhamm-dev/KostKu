@@ -86,7 +86,7 @@ Delapan tabel. Nama tabel dan kolom **tidak boleh diubah, ditambah, atau dihapus
 
 **pengguna**: `id_pengguna` PK INT; `nama_pengguna` VARCHAR(100); `email` VARCHAR(100); `password` VARCHAR(255); `nomor_telepon` VARCHAR(20); `peran` VARCHAR(20); `foto_profil` VARCHAR(255); `dibuat_pada` TIMESTAMP
 
-**kost**: `id_kost` PK; `id_pengguna` FK→pengguna (pemilik); `nama_kost` VARCHAR(100); `kategori` VARCHAR(20); `alamat` TEXT; `jarak_km` DECIMAL(4,2); `harga_bulanan` DECIMAL(12,2); `jumlah_kamar` INT; `kamar_tersedia` INT; `deskripsi` TEXT; `status_kost` VARCHAR(20); `dibuat_pada` TIMESTAMP
+**kost**: `id_kost` PK; `id_pengguna` FK→pengguna (pemilik); `nama_kost` VARCHAR(100); `kategori` VARCHAR(20); `alamat` TEXT; `jarak_km` DECIMAL(6,3); `harga_bulanan` DECIMAL(12,2); `jumlah_kamar` INT; `kamar_tersedia` INT; `deskripsi` TEXT; `status_kost` VARCHAR(20); `dibuat_pada` TIMESTAMP
 
 **foto_kost**: `id_foto` PK; `id_kost` FK→kost; `lokasi_berkas` VARCHAR(255); `foto_utama` TINYINT
 
@@ -199,7 +199,7 @@ Pemesanan:  menunggu_respon ──(pemilik setuju)──► menunggu_pembayaran
 | Kerangka kerja | `laravel/laravel` |
 | Basis data | MariaDB XAMPP (kompatibel MySQL), user `root` tanpa kata sandi |
 | CSS/JS | Bootstrap 5 dan AdminLTE (aset lokal di `public/assets`, tanpa proses build Vite) |
-| Ikon | Bootstrap Icons atau ikon bawaan AdminLTE |
+| Ikon | Bootstrap Icons dan Lucide SVG sebagai aset lokal, dengan lisensi masing-masing |
 
 Paket lain harus diminta izin lebih dulu, dengan alasan dan alternatif tanpa paket.
 
@@ -400,9 +400,17 @@ Format tiap part: tujuan, use case, file yang boleh disentuh, checklist selesai,
 
 **Use case:** Kelola data fasilitas.
 
-**Dikerjakan:** daftar, tambah, ubah, hapus fasilitas (`nama_fasilitas`, `ikon`). Fasilitas yang sedang dipakai kost tidak boleh dihapus, tampilkan pesan penolakan.
+**Dikerjakan:**
+- daftar, tambah, ubah, hapus fasilitas (`nama_fasilitas`, `ikon`). Fasilitas yang sedang dipakai kost tidak boleh dihapus, tampilkan pesan penolakan.
+- Admin dapat memilih ikon SVG bawaan dari Bootstrap Icons atau Lucide, atau membiarkan ikon kosong. Nama fasilitas tetap ditampilkan bersama ikon.
+- Sediakan pilihan ikon untuk AC, Wi-Fi, kamar mandi dalam, kasur, lemari, meja belajar, kipas angin, dan kulkas. Gunakan `lamp` sebagai pendekatan meja belajar dan `door-closed` sebagai pendekatan lemari.
+- Simpan hanya nama atau penanda ikon pada kolom `ikon`, bukan isi SVG. Aset SVG disimpan secara lokal beserta informasi lisensinya.
+- Aktifkan tautan Kelola fasilitas pada sidebar admin menuju halaman daftar fasilitas.
+- `fasilitas.nama_fasilitas` harus unik di database. Tambahkan unique index melalui migration baru setelah pemeriksaan nama ganda secara baca-saja.
+- Jika ada nama fasilitas ganda, hentikan proses dan laporkan datanya; tunggu keputusan pengguna sebelum mengubah atau menghapus data.
+- Tangani pelanggaran unique index nama fasilitas dengan pesan berbahasa Indonesia tanpa menyamarkan kesalahan database lainnya.
 
-**Boleh disentuh:** `Admin/FasilitasController`, `resources/views/admin/fasilitas`, `routes/web.php`.
+**Boleh disentuh:** `Admin/FasilitasController`, `resources/views/admin/fasilitas`, `routes/web.php`, `public/assets/ikon`, `resources/views/layouts/admin.blade.php`, `database/migrations`.
 
 **Checklist**
 - [ ] CRUD berfungsi dan hanya bisa diakses admin
@@ -423,10 +431,18 @@ Format tiap part: tujuan, use case, file yang boleh disentuh, checklist selesai,
 - Ubah data kost, ubah `kamar_tersedia`, tambah dan hapus foto. `kamar_tersedia` tidak boleh melebihi `jumlah_kamar` atau kurang dari 0.
 - Keputusan K4 dan K5 mengikuti jawaban pengguna.
 - Setiap kost wajib memiliki minimal satu fasilitas. Jika semua pilihan fasilitas kosong, penyimpanan ditolak dengan pesan validasi berbahasa Indonesia. Aturan ini diperiksa di server.
+- Kost wajib memiliki minimal satu foto dan tepat satu foto utama.
+- Saat menambah kost, pemilik wajib mengunggah minimal satu foto dan memilih satu foto utama.
+- Saat mengubah kost, minimal satu foto harus tetap ada. Jika foto utama akan dihapus, pemilik harus memilih foto pengganti terlebih dahulu.
 - Kost tidak dapat dihapus. Pemilik hanya dapat menonaktifkan kost miliknya yang berstatus `terverifikasi`; status berubah menjadi `nonaktif`.
 - Pemilik dapat meminta aktivasi kembali kost miliknya yang `nonaktif`; status berubah menjadi `menunggu` untuk diperiksa admin.
+- Jarak adalah perkiraan jarak kost ke kampus. Pemilik memasukkan angka dalam meter; aplikasi mengonversinya ke kilometer untuk disimpan pada `jarak_km`.
+- Tampilkan jarak kurang dari 1.000 meter dalam meter; mulai 1.000 meter tampilkan dalam kilometer.
+- Saat pemilik menghapus foto, hapus record foto dari kost tetapi jangan hapus file fisiknya secara otomatis. File lama tetap di penyimpanan untuk diperiksa dan dibersihkan kemudian oleh pengelola.
+- Maksimal 3 foto dapat diunggah dalam satu pengiriman, dengan ukuran maksimal 2 MB per foto. Pemilik dapat menambahkan foto lagi melalui halaman ubah kost.
+- Ubah tipe `kost.jarak_km` menjadi DECIMAL(6,3) melalui migration baru tanpa menghapus data yang sudah ada.
 
-**Boleh disentuh:** `Pemilik/KostController`, `resources/views/pemilik/kost`, `routes/web.php`.
+**Boleh disentuh:** `Pemilik/KostController`, `resources/views/pemilik/kost`, `routes/web.php`, `resources/views/layouts/admin.blade.php`, `database/migrations`.
 
 **Checklist**
 - [ ] Pemilik hanya melihat dan mengubah kost miliknya (coba akses id kost pemilik lain, harus ditolak)
@@ -436,6 +452,8 @@ Format tiap part: tujuan, use case, file yang boleh disentuh, checklist selesai,
 - [ ] Pemilik hanya dapat menonaktifkan dan meminta aktivasi kembali untuk kost miliknya.
 - [ ] Perubahan status hanya mengikuti `terverifikasi` → `nonaktif` → `menunggu`.
 - [ ] Penyimpanan kost tanpa fasilitas ditolak dengan pesan yang jelas.
+- [ ] Kost tanpa foto atau tanpa tepat satu foto utama ditolak.
+- [ ] Foto utama tidak dapat dihapus tanpa memilih pengganti, dan minimal satu foto tetap tersisa.
 - [ ] Commit `part-5`
 
 ---

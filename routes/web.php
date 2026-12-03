@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\Admin\FasilitasController;
 use App\Http\Controllers\Auth\AuthController;
+use App\Http\Controllers\Pemilik\KostController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
@@ -30,4 +31,14 @@ Route::view('/pemilik', 'auth.pemilik')->middleware(['auth', 'peran:pemilik']);
 
 Route::middleware(['auth', 'peran:admin'])->prefix('admin')->name('admin.')->group(function () {
     Route::resource('fasilitas', FasilitasController::class)->parameters(['fasilitas' => 'fasilitas'])->except(['show']);
+});
+
+Route::middleware(['auth', 'peran:pemilik'])->prefix('pemilik')->name('pemilik.')->group(function () {
+    Route::get('/kost', [KostController::class, 'index'])->name('kost.index');
+    Route::get('/kost/tambah', [KostController::class, 'create'])->name('kost.create');
+    Route::post('/kost', [KostController::class, 'store'])->name('kost.store');
+    Route::get('/kost/{id}/ubah', [KostController::class, 'edit'])->where('id', '[0-9]{1,10}')->name('kost.edit');
+    Route::put('/kost/{id}', [KostController::class, 'update'])->where('id', '[0-9]{1,10}')->name('kost.update');
+    Route::post('/kost/{id}/nonaktif', [KostController::class, 'nonaktifkan'])->where('id', '[0-9]{1,10}')->name('kost.nonaktif');
+    Route::post('/kost/{id}/aktivasi', [KostController::class, 'ajukanAktivasi'])->where('id', '[0-9]{1,10}')->name('kost.aktivasi');
 });
