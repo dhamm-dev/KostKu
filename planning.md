@@ -331,13 +331,13 @@ Format tiap part: tujuan, use case, file yang boleh disentuh, checklist selesai,
 **Boleh disentuh:** `database/migrations`, `database/seeders`, `database/factories` (hanya untuk menghapus bawaan), `app/Models`, `config/auth.php`.
 
 **Checklist**
-- [ ] `php artisan migrate:fresh --seed` berhasil tanpa error
-- [ ] `SHOW TABLES` hanya menampilkan 8 tabel PDM dan `migrations`
-- [ ] Laporan memuat email dan kata sandi akun admin serta akun contoh
-- [ ] Struktur tabel cocok dengan bagian 3 (nama, tipe, FK)
-- [ ] Relasi antar model bisa dites lewat `php artisan tinker`
-- [ ] Kata sandi seeder tersimpan dalam bentuk hash
-- [ ] Commit `part-1`
+- [x] `php artisan migrate:fresh --seed` berhasil tanpa error
+- [x] `SHOW TABLES` hanya menampilkan 8 tabel PDM dan `migrations`
+- [x] Laporan memuat email dan kata sandi akun admin serta akun contoh
+- [x] Struktur tabel cocok dengan bagian 3 (nama, tipe, FK)
+- [x] Relasi antar model bisa dites lewat `php artisan tinker`
+- [x] Kata sandi seeder tersimpan dalam bentuk hash
+- [x] Commit `part-1`
 
 **Larangan khusus:** jangan menambah kolom di luar PDM (termasuk `updated_at`, `remember_token`, `deleted_at`); jangan membuat controller atau tampilan.
 
@@ -362,11 +362,11 @@ Format tiap part: tujuan, use case, file yang boleh disentuh, checklist selesai,
 **Boleh disentuh:** `app/Http/Controllers/Auth`, `app/Http/Middleware`, `config/auth.php`, `bootstrap/app.php`, `routes/web.php`, `resources/views/auth`, 'database/migrations'.
 
 **Checklist**
-- [ ] Mahasiswa dan pemilik bisa registrasi, admin tidak
-- [ ] Peran yang salah mengakses rute peran lain mendapat penolakan (403 atau pengalihan)
-- [ ] Tamu yang membuka rute terlindungi dialihkan ke login
-- [ ] Pesan error validasi berbahasa Indonesia
-- [ ] Commit `part-2`
+- [x] Mahasiswa dan pemilik bisa registrasi, admin tidak
+- [x] Peran yang salah mengakses rute peran lain mendapat penolakan (403 atau pengalihan)
+- [x] Tamu yang membuka rute terlindungi dialihkan ke login
+- [x] Pesan error validasi berbahasa Indonesia
+- [x] Commit `part-2`
 
 **Larangan khusus:** jangan memakai Breeze/Jetstream/Fortify, jangan membuat reset kata sandi, jangan menambah peran baru.
 
@@ -387,10 +387,10 @@ Format tiap part: tujuan, use case, file yang boleh disentuh, checklist selesai,
 **Boleh disentuh:** `resources/views/layouts`, `resources/views/components`, `public/css/kostku.css`, dasbor kosong Part 2.
 
 **Checklist**
-- [ ] Menu sidebar hanya berisi use case milik peran tersebut (menu boleh belum aktif)
-- [ ] Layout responsif di layar ponsel dan desktop
-- [ ] Tidak ada sisa halaman demo template yang tidak dipakai di `resources/views`
-- [ ] Commit `part-3`
+- [x] Menu sidebar hanya berisi use case milik peran tersebut (menu boleh belum aktif)
+- [x] Layout responsif di layar ponsel dan desktop
+- [x] Tidak ada sisa halaman demo template yang tidak dipakai di `resources/views`
+- [x] Commit `part-3`
 
 **Larangan khusus:** jangan membuat halaman fitur (kost, survei, pesanan) di part ini; jangan menyalin seluruh template demo ke proyek.
 
@@ -413,10 +413,10 @@ Format tiap part: tujuan, use case, file yang boleh disentuh, checklist selesai,
 **Boleh disentuh:** `Admin/FasilitasController`, `resources/views/admin/fasilitas`, `routes/web.php`, `public/assets/ikon`, `resources/views/layouts/admin.blade.php`, `database/migrations`.
 
 **Checklist**
-- [ ] CRUD berfungsi dan hanya bisa diakses admin
-- [ ] Validasi nama fasilitas (wajib, unik)
-- [ ] Penghapusan fasilitas yang dipakai ditolak dengan pesan jelas
-- [ ] Commit `part-4`
+- [x] CRUD berfungsi dan hanya bisa diakses admin
+- [x] Validasi nama fasilitas (wajib, unik)
+- [x] Penghapusan fasilitas yang dipakai ditolak dengan pesan jelas
+- [x] Commit `part-4`
 
 ---
 
@@ -445,16 +445,16 @@ Format tiap part: tujuan, use case, file yang boleh disentuh, checklist selesai,
 **Boleh disentuh:** `Pemilik/KostController`, `resources/views/pemilik/kost`, `routes/web.php`, `resources/views/layouts/admin.blade.php`, `database/migrations`.
 
 **Checklist**
-- [ ] Pemilik hanya melihat dan mengubah kost miliknya (coba akses id kost pemilik lain, harus ditolak)
-- [ ] Foto tersimpan di `storage/app/public` dan tampil
-- [ ] Validasi tipe dan ukuran foto
-- [ ] Kost baru berstatus `menunggu`
-- [ ] Pemilik hanya dapat menonaktifkan dan meminta aktivasi kembali untuk kost miliknya.
-- [ ] Perubahan status hanya mengikuti `terverifikasi` → `nonaktif` → `menunggu`.
-- [ ] Penyimpanan kost tanpa fasilitas ditolak dengan pesan yang jelas.
-- [ ] Kost tanpa foto atau tanpa tepat satu foto utama ditolak.
-- [ ] Foto utama tidak dapat dihapus tanpa memilih pengganti, dan minimal satu foto tetap tersisa.
-- [ ] Commit `part-5`
+- [x] Pemilik hanya melihat dan mengubah kost miliknya (coba akses id kost pemilik lain, harus ditolak)
+- [x] Foto tersimpan di `storage/app/public` dan tampil
+- [x] Validasi tipe dan ukuran foto
+- [x] Kost baru berstatus `menunggu`
+- [x] Pemilik hanya dapat menonaktifkan dan meminta aktivasi kembali untuk kost miliknya.
+- [x] Perubahan status hanya mengikuti `terverifikasi` → `nonaktif` → `menunggu`.
+- [x] Penyimpanan kost tanpa fasilitas ditolak dengan pesan yang jelas.
+- [x] Kost tanpa foto atau tanpa tepat satu foto utama ditolak.
+- [x] Foto utama tidak dapat dihapus tanpa memilih pengganti, dan minimal satu foto tetap tersisa.
+- [x] Commit `part-5`
 
 ---
 
@@ -465,8 +465,9 @@ Format tiap part: tujuan, use case, file yang boleh disentuh, checklist selesai,
 **Dikerjakan:**
 - daftar kost berstatus `menunggu`, halaman tinjau (data, foto, fasilitas), tombol verifikasi (`terverifikasi`) dan tolak (`ditolak`).
 - Permintaan aktivasi kembali berstatus `menunggu` diperiksa melalui proses verifikasi yang sama dengan properti baru.
+- Admin bertanggung jawab memeriksa data terbaru sebelum mengambil keputusan. Selama status kost masih `menunggu`, admin dapat memverifikasi atau menolak meskipun data berubah setelah halaman tinjau dibuka; sistem tidak memeriksa versi data yang ditampilkan.
 
-**Boleh disentuh:** `Admin/VerifikasiKostController`, `resources/views/admin/verifikasi`, `routes/web.php`.
+**Boleh disentuh:** `Admin/VerifikasiKostController`, `resources/views/admin/verifikasi`, `routes/web.php`, `resources/views/layouts/admin.blade.php`.
 
 **Checklist**
 - [ ] Hanya admin yang bisa mengakses

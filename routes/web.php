@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\Admin\FasilitasController;
+use App\Http\Controllers\Admin\VerifikasiKostController;
 use App\Http\Controllers\Auth\AuthController;
 use App\Http\Controllers\Pemilik\KostController;
 use Illuminate\Support\Facades\Route;
@@ -31,6 +32,10 @@ Route::view('/pemilik', 'auth.pemilik')->middleware(['auth', 'peran:pemilik']);
 
 Route::middleware(['auth', 'peran:admin'])->prefix('admin')->name('admin.')->group(function () {
     Route::resource('fasilitas', FasilitasController::class)->parameters(['fasilitas' => 'fasilitas'])->except(['show']);
+    Route::get('/verifikasi', [VerifikasiKostController::class, 'index'])->name('verifikasi.index');
+    Route::get('/verifikasi/{id}', [VerifikasiKostController::class, 'show'])->where('id', '[0-9]{1,10}')->name('verifikasi.show');
+    Route::post('/verifikasi/{id}/setujui', [VerifikasiKostController::class, 'setujui'])->where('id', '[0-9]{1,10}')->name('verifikasi.setujui');
+    Route::post('/verifikasi/{id}/tolak', [VerifikasiKostController::class, 'tolak'])->where('id', '[0-9]{1,10}')->name('verifikasi.tolak');
 });
 
 Route::middleware(['auth', 'peran:pemilik'])->prefix('pemilik')->name('pemilik.')->group(function () {
