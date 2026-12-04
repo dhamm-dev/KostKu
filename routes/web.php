@@ -3,21 +3,24 @@
 use App\Http\Controllers\Admin\FasilitasController;
 use App\Http\Controllers\Admin\VerifikasiKostController;
 use App\Http\Controllers\Auth\AuthController;
+use App\Http\Controllers\Mahasiswa\KostController as PencarianKostController;
 use App\Http\Controllers\Pemilik\KostController;
 use Illuminate\Support\Facades\Route;
 
-Route::get('/', function () {
+Route::get('/', function (\Illuminate\Http\Request $request) {
     if (! auth()->check()) {
-        return view('auth.publik');
+        return app(PencarianKostController::class)->index($request);
     }
 
     return match (auth()->user()->peran) {
         'admin' => redirect('/admin'),
         'pemilik' => redirect('/pemilik'),
-        'mahasiswa' => view('auth.mahasiswa'),
+        'mahasiswa' => app(PencarianKostController::class)->index($request),
         default => abort(403),
     };
 });
+
+Route::get('/kost/{id}', [PencarianKostController::class, 'show'])->where('id', '[0-9]{1,10}')->name('kost.show');
 
 Route::middleware('guest')->group(function () {
     Route::get('/login', [AuthController::class, 'loginForm'])->name('login');
