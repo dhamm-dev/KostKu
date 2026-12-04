@@ -39,7 +39,7 @@
                         <li class="nav-item"><a class="nav-link @if (request()->is('pemilik')) active @endif" href="{{ url('/pemilik') }}" @if (request()->is('pemilik')) aria-current="page" @endif>Dasbor</a></li>
                         <li class="nav-item"><a class="nav-link @if (request()->is('pemilik/kost*')) active @endif" href="{{ route('pemilik.kost.index') }}" @if (request()->is('pemilik/kost*')) aria-current="page" @endif>Kelola kost</a></li>
                         <li class="nav-item"><a class="nav-link @if (request()->is('pemilik/survei*')) active @endif" href="{{ route('pemilik.survei.index') }}" @if (request()->is('pemilik/survei*')) aria-current="page" @endif>Pengajuan survei</a></li>
-                        <li class="nav-item"><span class="nav-link text-body-secondary">Pemesanan <small>(belum tersedia)</small></span></li>
+                        <li class="nav-item"><a class="nav-link @if (request()->is('pemilik/pemesanan*')) active @endif" href="{{ route('pemilik.pemesanan.index') }}" @if (request()->is('pemilik/pemesanan*')) aria-current="page" @endif>Pemesanan</a></li>
                     @endif
                 </ul>
             </nav>

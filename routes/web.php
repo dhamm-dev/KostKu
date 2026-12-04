@@ -4,8 +4,10 @@ use App\Http\Controllers\Admin\FasilitasController;
 use App\Http\Controllers\Admin\VerifikasiKostController;
 use App\Http\Controllers\Auth\AuthController;
 use App\Http\Controllers\Mahasiswa\KostController as PencarianKostController;
+use App\Http\Controllers\Mahasiswa\PemesananController as PemesananMahasiswaController;
 use App\Http\Controllers\Mahasiswa\SurveiController as SurveiMahasiswaController;
 use App\Http\Controllers\Pemilik\KostController;
+use App\Http\Controllers\Pemilik\PemesananController as PemesananPemilikController;
 use App\Http\Controllers\Pemilik\SurveiController as SurveiPemilikController;
 use Illuminate\Support\Facades\Route;
 
@@ -54,10 +56,16 @@ Route::middleware(['auth', 'peran:pemilik'])->prefix('pemilik')->name('pemilik.'
     Route::get('/survei', [SurveiPemilikController::class, 'index'])->name('survei.index');
     Route::post('/survei/{id}/setujui', [SurveiPemilikController::class, 'setujui'])->where('id', '[0-9]{1,10}')->name('survei.setujui');
     Route::post('/survei/{id}/tolak', [SurveiPemilikController::class, 'tolak'])->where('id', '[0-9]{1,10}')->name('survei.tolak');
+    Route::get('/pemesanan', [PemesananPemilikController::class, 'index'])->name('pemesanan.index');
+    Route::post('/pemesanan/{id}/setujui', [PemesananPemilikController::class, 'setujui'])->where('id', '[0-9]{1,10}')->name('pemesanan.setujui');
+    Route::post('/pemesanan/{id}/tolak', [PemesananPemilikController::class, 'tolak'])->where('id', '[0-9]{1,10}')->name('pemesanan.tolak');
 });
 
 Route::middleware(['auth', 'peran:mahasiswa'])->prefix('mahasiswa')->name('mahasiswa.')->group(function () {
     Route::get('/survei', [SurveiMahasiswaController::class, 'index'])->name('survei.index');
     Route::get('/kost/{id}/survei', [SurveiMahasiswaController::class, 'create'])->where('id', '[0-9]{1,10}')->name('survei.create');
     Route::post('/kost/{id}/survei', [SurveiMahasiswaController::class, 'store'])->where('id', '[0-9]{1,10}')->name('survei.store');
+    Route::get('/pemesanan', [PemesananMahasiswaController::class, 'index'])->name('pemesanan.index');
+    Route::get('/kost/{id}/pemesanan', [PemesananMahasiswaController::class, 'create'])->where('id', '[0-9]{1,10}')->name('pemesanan.create');
+    Route::post('/kost/{id}/pemesanan', [PemesananMahasiswaController::class, 'store'])->where('id', '[0-9]{1,10}')->name('pemesanan.store');
 });

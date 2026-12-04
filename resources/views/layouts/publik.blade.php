@@ -10,11 +10,12 @@
 <body class="publik">
     <header class="publik-header">
         <nav class="container publik-nav" aria-label="Navigasi utama">
-            <a class="publik-brand" href="{{ url('/') }}">KOSTKU</a>
+            <a class="publik-brand flex-shrink-0" href="{{ url('/') }}">KOSTKU</a>
             <div class="publik-nav-actions">
                 @auth
                     @if (auth()->user()->peran === 'mahasiswa')
                         <a class="publik-login" href="{{ route('mahasiswa.survei.index') }}">Survei saya</a>
+                        <a class="publik-login" href="{{ route('mahasiswa.pemesanan.index') }}">Pemesanan saya</a>
                     @endif
                     <span class="publik-nama">{{ auth()->user()->nama_pengguna }}</span>
                     <form method="POST" action="{{ route('logout') }}">

@@ -68,6 +68,10 @@
         @else
             <button type="button" class="btn btn-outline-secondary py-3" disabled>Survei tidak tersedia</button>
         @endif
-        <button type="button" class="btn btn-outline-secondary py-3" disabled>Pesan kamar (belum tersedia)</button>
+        @if ($kost->status_kost === 'terverifikasi' && $kost->kamar_tersedia > 0)
+            <a href="{{ route('mahasiswa.pemesanan.create', $kost->id_kost) }}" class="btn btn-kostku-outline py-3">Pesan kamar</a>
+        @else
+            <button type="button" class="btn btn-outline-secondary py-3" disabled>Pemesanan tidak tersedia</button>
+        @endif
     </div>
 @endsection

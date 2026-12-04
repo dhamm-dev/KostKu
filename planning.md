@@ -535,9 +535,13 @@ Format tiap part: tujuan, use case, file yang boleh disentuh, checklist selesai,
 - Mahasiswa: form `tanggal_mulai` dan `durasi_bulan`. `total_biaya` dihitung server. Status awal `menunggu_respon`. Pesan ditolak jika `kamar_tersedia` = 0.
 - Pemilik melihat pemesanan untuk kost miliknya, menyetujui (`menunggu_pembayaran`) atau menolak (`ditolak`).
 - Kost `nonaktif` tidak menerima pemesanan baru. Penolakan harus tetap berlaku jika permintaan dikirim langsung tanpa melalui halaman.
+- Tanggal mulai pemesanan tidak boleh sebelum hari ini. Penentuan “hari ini” menggunakan zona waktu WIB (Asia/Jakarta).
+- Durasi pemesanan minimal 1 bulan dan maksimal 12 bulan.
+- Jika total biaya melebihi kapasitas kolom total_biaya, pemesanan ditolak dengan pesan yang jelas.
+- Aktifkan tombol Pesan kamar pada halaman detail kost, menu Pemesanan pada dasbor pemilik, dan tautan Pemesanan saya untuk mahasiswa.
 - Tampilkan daftar pemesanan mahasiswa dengan badge status (halaman detail status disempurnakan di Part 10).
 
-**Boleh disentuh:** `Mahasiswa/PemesananController`, `Pemilik/PemesananController`, `resources/views/mahasiswa/pemesanan`, `resources/views/pemilik/pemesanan`, `routes/web.php`.
+**Boleh disentuh:** `Mahasiswa/PemesananController`, `Pemilik/PemesananController`, `resources/views/mahasiswa/pemesanan`, `resources/views/pemilik/pemesanan`, `routes/web.php`, `resources/views/mahasiswa/kost/show.blade.php`, `resources/views/layouts/admin.blade.php`, `resources/views/layouts/publik.blade.php`.
 
 **Checklist**
 - [ ] `total_biaya` benar dan tidak bisa dimanipulasi dari form
