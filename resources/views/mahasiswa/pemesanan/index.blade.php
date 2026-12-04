@@ -18,7 +18,8 @@
                         @include('components.badge-status', ['status' => $pemesanan->status_pemesanan])
                         <p class="mt-3 mb-1">Tanggal mulai: {{ $pemesanan->tanggal_mulai }}</p>
                         <p class="mb-1">Durasi: {{ $pemesanan->durasi_bulan }} bulan</p>
-                        <p class="mb-0">Total biaya: Rp {{ number_format((float) $pemesanan->total_biaya, 2, ',', '.') }}</p>
+                        <p class="mb-1">Total biaya: Rp {{ number_format((float) $pemesanan->total_biaya, 2, ',', '.') }}</p>
+                        <a href="{{ route('mahasiswa.pemesanan.show', $pemesanan->id_pemesanan) }}" class="d-inline-block py-3">Lihat status pemesanan</a>
                     </div></article>
                 </div>
             @endforeach

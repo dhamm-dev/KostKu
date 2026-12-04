@@ -141,6 +141,7 @@ Pemesanan:  menunggu_respon ──(pemilik setuju)──► menunggu_pembayaran
                             └─(pemilik tolak)───► ditolak
             menunggu_pembayaran ──(mahasiswa unggah bukti DP)──► menunggu_validasi
             menunggu_validasi ──(admin validasi)──► dibayar
+            menunggu_validasi ──(admin tolak bukti)──► menunggu_pembayaran
 ```
 
 ### Aturan penyesuaian Eloquent (wajib, karena PDM tidak memakai konvensi bawaan Laravel)
@@ -166,7 +167,10 @@ Pemesanan:  menunggu_respon ──(pemilik setuju)──► menunggu_pembayaran
 - Batasi akses dengan middleware peran. Setiap rute harus dilindungi sesuai aktornya.
 - Pastikan pemilik hanya bisa mengelola kost miliknya, dan mahasiswa hanya melihat pesanan, survei, dan ulasan miliknya.
 - Hitung `total_biaya` di server (`harga_bulanan × durasi_bulan`), jangan menerima nilainya dari form.
-- Simpan berkas unggahan di `storage/app/public` (jalankan `php artisan storage:link`). Batas: foto jpg/jpeg/png/webp maksimal 2 MB, bukti DP jpg/jpeg/png/pdf maksimal 2 MB.
+- Simpan foto kost di `storage/app/public` dan tampilkan melalui storage link.
+  Simpan bukti DP di `storage/app/private`, di luar akses URL publik.
+  Bukti DP dibuka melalui rute yang memeriksa autentikasi dan peran admin.
+  Batas: foto jpg/jpeg/png/webp maksimal 2 MB; bukti DP jpg/jpeg/png/pdf maksimal 2 MB.
 - Tulis kode sederhana dan mudah dibaca pemula. Beri komentar singkat berbahasa Indonesia pada logika penting.
 - Buat satu commit Git per part dengan pesan `part-N: ringkasan singkat`.
 - Beri tahu pengguna langkah untuk mencoba hasilnya di browser.
@@ -560,9 +564,23 @@ Format tiap part: tujuan, use case, file yang boleh disentuh, checklist selesai,
 - Mahasiswa: untuk pemesanan `menunggu_pembayaran`, unggah `bukti_pembayaran`, status menjadi `menunggu_validasi`.
 - Admin: daftar pemesanan `menunggu_validasi`, lihat bukti, validasi (`dibayar`) atau tolak sesuai K1.
 - Saat `dibayar`, kurangi `kamar_tersedia` sesuai K2.
-- Mahasiswa: halaman status pemesanan yang menampilkan tahap saat ini (`menunggu_respon` → `menunggu_pembayaran` → `menunggu_validasi` → `dibayar`) dan alasan jika ditolak.
+- Mahasiswa: halaman status pemesanan yang menampilkan tahap saat ini (`menunggu_respon` → `menunggu_pembayaran` → `menunggu_validasi` → `dibayar`) dan Mahasiswa melihat tahap status pemesanan dan status ditolak, tanpa alasan penolakan spesifik.
+- Jika kamar tersedia sudah 0 saat admin memvalidasi pembayaran, validasi tidak dilanjutkan, status tetap `menunggu_validasi`, dan admin melihat pesan bahwa kamar sudah habis.
+- Jika admin menolak bukti DP, status kembali ke `menunggu_pembayaran` agar mahasiswa dapat mengunggah ulang.
+- Nominal DP tidak dicatat dalam sistem dan tidak ada kolom `jumlah_dp`.
+- Berkas bukti DP baru yang dipastikan gagal terhubung ke pemesanan boleh
+  dihapus. Jika hasil penyimpanan database belum dapat dipastikan, pertahankan
+  berkas untuk diperiksa. Bukti yang pernah berhasil terhubung tidak dihapus
+  otomatis, termasuk setelah unggah ulang.p
+- Keputusan admin harus memakai bukti yang diperiksa. Jika bukti sudah
+  berganti, tindakan dari halaman lama ditolak dan admin diminta memeriksa
+  bukti terbaru.
+- Saat pemilik menyimpan perubahan kost, jika nilai `kamar_tersedia` sudah
+  berubah sejak formulir dibuka, penyimpanan ditolak dengan pesan agar pemilik
+  memuat dan memeriksa data terbaru. Pemeriksaan dilakukan di server dalam
+  transaksi yang mengunci baris kost, tanpa menambah kolom PDM.
 
-**Boleh disentuh:** `Mahasiswa/PemesananController`, `Admin/ValidasiDpController`, `resources/views/mahasiswa/pemesanan`, `resources/views/admin/validasi`, `routes/web.php`.
+**Boleh disentuh:** `Mahasiswa/PemesananController`, `Admin/ValidasiDpController`, `resources/views/mahasiswa/pemesanan`, `resources/views/admin/validasi`, `routes/web.php`, `resources/views/layouts/admin.blade.php`, `Pemilik/KostController`, `resources/views/pemilik/kost/form.blade.php`.
 
 **Checklist**
 - [ ] Bukti hanya bisa diunggah pada status `menunggu_pembayaran` dan oleh pemilik pesanan itu

@@ -8,6 +8,8 @@ use App\Models\Pemesanan;
 use Illuminate\Http\Request;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Log;
+use Illuminate\Support\Facades\Storage;
 use Illuminate\Validation\ValidationException;
 
 class PemesananController extends Controller
@@ -20,6 +22,66 @@ class PemesananController extends Controller
             ->get();
 
         return view('mahasiswa.pemesanan.index', compact('daftarPemesanan'));
+    }
+
+    public function show(Request $request, int $id)
+    {
+        $pemesanan = Pemesanan::with('kost')
+            ->where('id_pengguna', $request->user()->id_pengguna)
+            ->whereKey($id)->firstOrFail();
+
+        return view('mahasiswa.pemesanan.show', compact('pemesanan'));
+    }
+
+    public function unggahBukti(Request $request, int $id)
+    {
+        $pemesanan = Pemesanan::where('id_pengguna', $request->user()->id_pengguna)
+            ->whereKey($id)->firstOrFail();
+
+        if ($pemesanan->status_pemesanan !== 'menunggu_pembayaran') {
+            return redirect()->route('mahasiswa.pemesanan.show', $id)->with('gagal', 'Bukti hanya dapat diunggah saat menunggu pembayaran.');
+        }
+
+        if ($request->has('bukti_sebelumnya') && $request->input('bukti_sebelumnya') !== $pemesanan->bukti_pembayaran) {
+            return redirect()->route('mahasiswa.pemesanan.show', $id)->with('gagal', 'Bukti sudah berubah. Muat ulang dan periksa data terbaru.');
+        }
+
+        $data = $request->validate([
+            'bukti_pembayaran' => ['required', 'file', 'mimes:jpg,jpeg,png,pdf', 'max:2048'],
+            'bukti_sebelumnya' => ['present', 'nullable', 'string', 'max:255'],
+        ], [
+            'bukti_pembayaran.required' => 'Bukti pembayaran wajib dipilih.',
+            'bukti_pembayaran.file' => 'Bukti pembayaran harus berupa berkas.',
+            'bukti_pembayaran.mimes' => 'Bukti pembayaran harus berformat JPG, JPEG, PNG, atau PDF.',
+            'bukti_pembayaran.max' => 'Ukuran bukti pembayaran maksimal 2 MB.',
+            'bukti_pembayaran.uploaded' => 'Bukti gagal diunggah. Pastikan ukuran berkas tidak melebihi 2 MB.',
+            'bukti_sebelumnya.present' => 'Formulir sudah tidak berlaku. Muat ulang halaman.',
+            'bukti_sebelumnya.string' => 'Formulir tidak valid. Muat ulang halaman.',
+            'bukti_sebelumnya.max' => 'Formulir tidak valid. Muat ulang halaman.',
+        ]);
+
+        // Nama baru tidak menggantikan atau menghapus bukti yang pernah tersimpan.
+        $lokasi = $data['bukti_pembayaran']->store('bukti_pembayaran', 'local');
+        if ($lokasi === false) {
+            return redirect()->route('mahasiswa.pemesanan.show', $id)->with('gagal', 'Bukti pembayaran tidak berhasil disimpan.');
+        }
+
+        $berubah = Pemesanan::whereKey($id)
+            ->where('id_pengguna', $request->user()->id_pengguna)
+            ->where('status_pemesanan', 'menunggu_pembayaran')
+            ->where('bukti_pembayaran', $data['bukti_sebelumnya'])
+            ->update(['bukti_pembayaran' => $lokasi, 'status_pemesanan' => 'menunggu_validasi']);
+
+        if (! $berubah) {
+            // Query selesai tanpa perubahan, jadi hanya berkas baru ini yang pasti tidak terhubung.
+            if (! Storage::disk('local')->delete($lokasi)) {
+                Log::warning('Berkas bukti yang gagal terhubung belum dapat dibersihkan.', ['lokasi' => $lokasi]);
+                return redirect()->route('mahasiswa.pemesanan.show', $id)->with('gagal', 'Status berubah dan berkas gagal dibersihkan. Hubungi pengelola.');
+            }
+            return redirect()->route('mahasiswa.pemesanan.show', $id)->with('gagal', 'Status pemesanan sudah berubah. Bukti tidak dikirim.');
+        }
+
+        return redirect()->route('mahasiswa.pemesanan.show', $id)->with('sukses', 'Bukti pembayaran berhasil dikirim.');
     }
 
     public function create(int $id)

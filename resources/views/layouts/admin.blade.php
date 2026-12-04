@@ -34,7 +34,7 @@
                         <li class="nav-item"><a class="nav-link @if (request()->is('admin')) active @endif" href="{{ url('/admin') }}" @if (request()->is('admin')) aria-current="page" @endif>Dasbor</a></li>
                         <li class="nav-item"><a class="nav-link @if (request()->is('admin/fasilitas*')) active @endif" href="{{ route('admin.fasilitas.index') }}" @if (request()->is('admin/fasilitas*')) aria-current="page" @endif>Kelola fasilitas</a></li>
                         <li class="nav-item"><a class="nav-link @if (request()->is('admin/verifikasi*')) active @endif" href="{{ route('admin.verifikasi.index') }}" @if (request()->is('admin/verifikasi*')) aria-current="page" @endif>Verifikasi kost</a></li>
-                        <li class="nav-item"><span class="nav-link text-body-secondary">Validasi bukti DP <small>(belum tersedia)</small></span></li>
+                        <li class="nav-item"><a class="nav-link @if (request()->is('admin/validasi-dp*')) active @endif" href="{{ route('admin.validasi.index') }}" @if (request()->is('admin/validasi-dp*')) aria-current="page" @endif>Validasi bukti DP</a></li>
                     @else
                         <li class="nav-item"><a class="nav-link @if (request()->is('pemilik')) active @endif" href="{{ url('/pemilik') }}" @if (request()->is('pemilik')) aria-current="page" @endif>Dasbor</a></li>
                         <li class="nav-item"><a class="nav-link @if (request()->is('pemilik/kost*')) active @endif" href="{{ route('pemilik.kost.index') }}" @if (request()->is('pemilik/kost*')) aria-current="page" @endif>Kelola kost</a></li>

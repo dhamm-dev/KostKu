@@ -59,6 +59,7 @@
                         <input id="jumlah_kamar" name="jumlah_kamar" class="form-control" type="number" min="1" max="2147483647" value="{{ is_scalar(old('jumlah_kamar', $kost->jumlah_kamar)) ? old('jumlah_kamar', $kost->jumlah_kamar) : '' }}" required>
                     </div>
                     @if ($kost->exists)
+                        <input type="hidden" name="kamar_tersedia_awal" value="{{ is_scalar(old('kamar_tersedia_awal', $kost->kamar_tersedia)) ? old('kamar_tersedia_awal', $kost->kamar_tersedia) : '' }}">
                         <div class="col-12 col-md-6">
                             <label for="kamar_tersedia" class="form-label">Kamar tersedia</label>
                             <input id="kamar_tersedia" name="kamar_tersedia" class="form-control" type="number" min="0" value="{{ is_scalar(old('kamar_tersedia', $kost->kamar_tersedia)) ? old('kamar_tersedia', $kost->kamar_tersedia) : '' }}" required>

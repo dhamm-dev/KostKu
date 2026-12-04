@@ -131,6 +131,10 @@ class KostController extends Controller
             DB::transaction(function () use ($request, $id, $data, &$berkasBaru, &$gagalSimpanFoto, &$siapCommit) {
                 // Kunci baris agar pilihan foto utama tidak bertabrakan dengan perubahan lain.
                 $kost = Kost::where('id_pengguna', $request->user()->id_pengguna)->whereKey($id)->lockForUpdate()->firstOrFail();
+                // Tolak nilai formulir lama sebelum memperbarui data atau foto.
+                if ((int) $data['kamar_tersedia_awal'] !== (int) $kost->kamar_tersedia) {
+                    throw ValidationException::withMessages(['kamar_tersedia' => 'Kamar tersedia sudah berubah. Muat ulang dan periksa data terbaru.']);
+                }
                 // Kunci fasilitas lama dan baru secara terurut sebelum sync.
                 $fasilitasLama = $kost->fasilitas()->pluck('fasilitas.id_fasilitas')->all();
                 $this->kunciFasilitas($data['fasilitas'], $fasilitasLama);
@@ -299,6 +303,7 @@ class KostController extends Controller
 
         if ($ubah) {
             $aturan['kamar_tersedia'] = ['required', 'integer', 'min:0', 'lte:jumlah_kamar'];
+            $aturan['kamar_tersedia_awal'] = ['required', 'integer', 'min:0', 'max:2147483647'];
             $aturan['hapus_foto'] = ['nullable', 'array'];
             $aturan['hapus_foto.*'] = ['required', 'integer', 'distinct'];
             $aturan['foto_utama'] = ['required', 'string'];
@@ -328,7 +333,7 @@ class KostController extends Controller
         ], [
             'nama_kost' => 'Nama kost', 'kategori' => 'Kategori', 'alamat' => 'Alamat',
             'jarak_meter' => 'Jarak', 'harga_bulanan' => 'Harga bulanan',
-            'jumlah_kamar' => 'Jumlah kamar', 'kamar_tersedia' => 'Kamar tersedia',
+            'jumlah_kamar' => 'Jumlah kamar', 'kamar_tersedia' => 'Kamar tersedia', 'kamar_tersedia_awal' => 'Kamar tersedia awal',
             'deskripsi' => 'Deskripsi', 'fasilitas' => 'Fasilitas', 'fasilitas.*' => 'Fasilitas',
             'foto' => 'Foto', 'foto.*' => 'Foto', 'foto_utama' => 'Foto utama',
             'foto_utama_baru' => 'Foto utama', 'hapus_foto' => 'Foto yang dihapus',
