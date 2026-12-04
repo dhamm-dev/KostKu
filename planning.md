@@ -487,6 +487,11 @@ Format tiap part: tujuan, use case, file yang boleh disentuh, checklist selesai,
 - Halaman detail: foto, deskripsi, harga, kategori, fasilitas, kamar tersedia, ulasan, dan tombol menuju survei dan pesan (tombol boleh belum aktif).
 - Kost `terverifikasi` dan `nonaktif` dapat tampil pada pencarian dan detail publik. Pencarian dan detail boleh dilihat tanpa login. Tampilkan penanda yang jelas untuk kost `nonaktif`.
 - Kost `menunggu` dan `ditolak` tidak tampil pada pencarian maupun detail publik.
+- Jika beberapa fasilitas dipilih, hasil pencarian harus memiliki semua fasilitas yang dipilih.
+- Penyaring “hanya kamar tersedia” menggunakan checkbox. Jika dicentang, tampilkan kost dengan `kamar_tersedia > 0`; jika tidak dicentang, kost penuh tetap dapat muncul.
+- Kost `nonaktif` tetap dapat muncul pada hasil pencarian dan detail. Checkbox “hanya kamar tersedia” memeriksa jumlah kamar, bukan status operasional kost.
+- Saat membuka `/`, admin dan pemilik yang sudah login tetap diarahkan ke dasbor masing-masing. Tamu dan mahasiswa dapat melihat beranda pencarian publik.
+
 
 **Boleh disentuh:** `Mahasiswa/KostController`, `resources/views/mahasiswa/kost`, `routes/web.php`, komponen `kartu-kost`.
 
@@ -507,8 +512,10 @@ Format tiap part: tujuan, use case, file yang boleh disentuh, checklist selesai,
 - Mahasiswa (harus login): form tanggal, jam, catatan dari halaman detail kost. Status awal `menunggu`. Tanggal tidak boleh sebelum hari ini.
 - Mahasiswa melihat daftar pengajuannya beserta status.
 - Pemilik melihat pengajuan untuk kost miliknya dan menyetujui atau menolak.
-
-**Boleh disentuh:** `Mahasiswa/SurveiController`, `Pemilik/SurveiController`, `resources/views/mahasiswa/survei`, `resources/views/pemilik/survei`, `routes/web.php`.
+- Kost `nonaktif` tidak menerima pengajuan survei baru. Penolakan tetap berlaku jika permintaan dikirim langsung tanpa melalui halaman.
+**Survei: Pengajuan dan Tanggapan**
+- Penentuan “hari ini” untuk validasi tanggal survei menggunakan zona waktu WIB (`Asia/Jakarta`).
+**Boleh disentuh:** `Mahasiswa/SurveiController`, `Pemilik/SurveiController`, `resources/views/mahasiswa/survei`, `resources/views/pemilik/survei`, `routes/web.php`, `resources/views/mahasiswa/kost/show.blade.php`, `resources/views/layouts/admin.blade.php`, `resources/views/layouts/publik.blade.php`.
 
 **Checklist**
 - [ ] Mahasiswa hanya melihat pengajuannya sendiri

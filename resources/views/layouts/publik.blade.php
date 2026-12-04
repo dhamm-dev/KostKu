@@ -13,6 +13,9 @@
             <a class="publik-brand" href="{{ url('/') }}">KOSTKU</a>
             <div class="publik-nav-actions">
                 @auth
+                    @if (auth()->user()->peran === 'mahasiswa')
+                        <a class="publik-login" href="{{ route('mahasiswa.survei.index') }}">Survei saya</a>
+                    @endif
                     <span class="publik-nama">{{ auth()->user()->nama_pengguna }}</span>
                     <form method="POST" action="{{ route('logout') }}">
                         @csrf

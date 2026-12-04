@@ -4,7 +4,9 @@ use App\Http\Controllers\Admin\FasilitasController;
 use App\Http\Controllers\Admin\VerifikasiKostController;
 use App\Http\Controllers\Auth\AuthController;
 use App\Http\Controllers\Mahasiswa\KostController as PencarianKostController;
+use App\Http\Controllers\Mahasiswa\SurveiController as SurveiMahasiswaController;
 use App\Http\Controllers\Pemilik\KostController;
+use App\Http\Controllers\Pemilik\SurveiController as SurveiPemilikController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function (\Illuminate\Http\Request $request) {
@@ -49,4 +51,13 @@ Route::middleware(['auth', 'peran:pemilik'])->prefix('pemilik')->name('pemilik.'
     Route::put('/kost/{id}', [KostController::class, 'update'])->where('id', '[0-9]{1,10}')->name('kost.update');
     Route::post('/kost/{id}/nonaktif', [KostController::class, 'nonaktifkan'])->where('id', '[0-9]{1,10}')->name('kost.nonaktif');
     Route::post('/kost/{id}/aktivasi', [KostController::class, 'ajukanAktivasi'])->where('id', '[0-9]{1,10}')->name('kost.aktivasi');
+    Route::get('/survei', [SurveiPemilikController::class, 'index'])->name('survei.index');
+    Route::post('/survei/{id}/setujui', [SurveiPemilikController::class, 'setujui'])->where('id', '[0-9]{1,10}')->name('survei.setujui');
+    Route::post('/survei/{id}/tolak', [SurveiPemilikController::class, 'tolak'])->where('id', '[0-9]{1,10}')->name('survei.tolak');
+});
+
+Route::middleware(['auth', 'peran:mahasiswa'])->prefix('mahasiswa')->name('mahasiswa.')->group(function () {
+    Route::get('/survei', [SurveiMahasiswaController::class, 'index'])->name('survei.index');
+    Route::get('/kost/{id}/survei', [SurveiMahasiswaController::class, 'create'])->where('id', '[0-9]{1,10}')->name('survei.create');
+    Route::post('/kost/{id}/survei', [SurveiMahasiswaController::class, 'store'])->where('id', '[0-9]{1,10}')->name('survei.store');
 });

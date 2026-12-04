@@ -63,7 +63,11 @@
         @endif
     </section>
     <div class="d-flex flex-wrap gap-2" aria-label="Survei dan pemesanan">
-        <button type="button" class="btn btn-outline-secondary py-3" disabled>Ajukan survei (belum tersedia)</button>
+        @if ($kost->status_kost === 'terverifikasi')
+            <a href="{{ route('mahasiswa.survei.create', $kost->id_kost) }}" class="btn btn-kostku py-3">Ajukan survei</a>
+        @else
+            <button type="button" class="btn btn-outline-secondary py-3" disabled>Survei tidak tersedia</button>
+        @endif
         <button type="button" class="btn btn-outline-secondary py-3" disabled>Pesan kamar (belum tersedia)</button>
     </div>
 @endsection
