@@ -7,6 +7,7 @@ use App\Http\Controllers\Auth\AuthController;
 use App\Http\Controllers\Mahasiswa\KostController as PencarianKostController;
 use App\Http\Controllers\Mahasiswa\PemesananController as PemesananMahasiswaController;
 use App\Http\Controllers\Mahasiswa\SurveiController as SurveiMahasiswaController;
+use App\Http\Controllers\Mahasiswa\UlasanController;
 use App\Http\Controllers\Pemilik\KostController;
 use App\Http\Controllers\Pemilik\PemesananController as PemesananPemilikController;
 use App\Http\Controllers\Pemilik\SurveiController as SurveiPemilikController;
@@ -25,7 +26,7 @@ Route::get('/', function (\Illuminate\Http\Request $request) {
     };
 });
 
-Route::get('/kost/{id}', [PencarianKostController::class, 'show'])->where('id', '[0-9]{1,10}')->name('kost.show');
+Route::get('/kost/{id}', [UlasanController::class, 'detailKost'])->where('id', '[0-9]{1,10}')->name('kost.show');
 
 Route::middleware('guest')->group(function () {
     Route::get('/login', [AuthController::class, 'loginForm'])->name('login');
@@ -73,6 +74,8 @@ Route::middleware(['auth', 'peran:mahasiswa'])->prefix('mahasiswa')->name('mahas
     Route::get('/pemesanan', [PemesananMahasiswaController::class, 'index'])->name('pemesanan.index');
     Route::get('/pemesanan/{id}', [PemesananMahasiswaController::class, 'show'])->where('id', '[0-9]{1,10}')->name('pemesanan.show');
     Route::post('/pemesanan/{id}/bukti', [PemesananMahasiswaController::class, 'unggahBukti'])->where('id', '[0-9]{1,10}')->name('pemesanan.bukti');
+    Route::get('/pemesanan/{id}/ulasan', [UlasanController::class, 'create'])->where('id', '[0-9]{1,10}')->name('ulasan.create');
+    Route::post('/pemesanan/{id}/ulasan', [UlasanController::class, 'store'])->where('id', '[0-9]{1,10}')->name('ulasan.store');
     Route::get('/kost/{id}/pemesanan', [PemesananMahasiswaController::class, 'create'])->where('id', '[0-9]{1,10}')->name('pemesanan.create');
     Route::post('/kost/{id}/pemesanan', [PemesananMahasiswaController::class, 'store'])->where('id', '[0-9]{1,10}')->name('pemesanan.store');
 });

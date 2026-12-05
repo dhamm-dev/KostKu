@@ -474,10 +474,10 @@ Format tiap part: tujuan, use case, file yang boleh disentuh, checklist selesai,
 **Boleh disentuh:** `Admin/VerifikasiKostController`, `resources/views/admin/verifikasi`, `routes/web.php`, `resources/views/layouts/admin.blade.php`.
 
 **Checklist**
-- [ ] Hanya admin yang bisa mengakses
-- [ ] Status berubah sesuai alur dan terlihat di daftar kost pemilik
-- [ ] Aktivasi kembali baru berlaku setelah admin memverifikasi kost yang berstatus `menunggu`.
-- [ ] Commit `part-6`
+- [x] Hanya admin yang bisa mengakses
+- [x] Status berubah sesuai alur dan terlihat di daftar kost pemilik
+- [x] Aktivasi kembali baru berlaku setelah admin memverifikasi kost yang berstatus `menunggu`.
+- [x] Commit `part-6`
 
 ---
 
@@ -500,11 +500,11 @@ Format tiap part: tujuan, use case, file yang boleh disentuh, checklist selesai,
 **Boleh disentuh:** `Mahasiswa/KostController`, `resources/views/mahasiswa/kost`, `routes/web.php`, komponen `kartu-kost`.
 
 **Checklist**
-- [ ] Kost `menunggu` dan `ditolak` tidak bisa muncul, termasuk lewat URL langsung
-- [ ] Setiap penyaring berfungsi sendiri dan saat digabung
-- [ ] Tampilan nyaman di ponsel
-- [ ] Kost `nonaktif` dapat dicari dan dilihat, dengan penanda status yang jelas.
-- [ ] Commit `part-7`
+- [x] Kost `menunggu` dan `ditolak` tidak bisa muncul, termasuk lewat URL langsung
+- [x] Setiap penyaring berfungsi sendiri dan saat digabung
+- [x] Tampilan nyaman di ponsel
+- [x] Kost `nonaktif` dapat dicari dan dilihat, dengan penanda status yang jelas.
+- [x] Commit `part-7`
 
 ---
 
@@ -522,10 +522,10 @@ Format tiap part: tujuan, use case, file yang boleh disentuh, checklist selesai,
 **Boleh disentuh:** `Mahasiswa/SurveiController`, `Pemilik/SurveiController`, `resources/views/mahasiswa/survei`, `resources/views/pemilik/survei`, `routes/web.php`, `resources/views/mahasiswa/kost/show.blade.php`, `resources/views/layouts/admin.blade.php`, `resources/views/layouts/publik.blade.php`.
 
 **Checklist**
-- [ ] Mahasiswa hanya melihat pengajuannya sendiri
-- [ ] Pemilik hanya menanggapi pengajuan untuk kost miliknya
-- [ ] Status berubah sesuai alur
-- [ ] Commit `part-8`
+- [x] Mahasiswa hanya melihat pengajuannya sendiri
+- [x] Pemilik hanya menanggapi pengajuan untuk kost miliknya
+- [x] Status berubah sesuai alur
+- [x] Commit `part-8`
 
 **Larangan khusus:** jangan menambah notifikasi atau kalender.
 
@@ -548,11 +548,11 @@ Format tiap part: tujuan, use case, file yang boleh disentuh, checklist selesai,
 **Boleh disentuh:** `Mahasiswa/PemesananController`, `Pemilik/PemesananController`, `resources/views/mahasiswa/pemesanan`, `resources/views/pemilik/pemesanan`, `routes/web.php`, `resources/views/mahasiswa/kost/show.blade.php`, `resources/views/layouts/admin.blade.php`, `resources/views/layouts/publik.blade.php`.
 
 **Checklist**
-- [ ] `total_biaya` benar dan tidak bisa dimanipulasi dari form
-- [ ] Kost penuh tidak bisa dipesan
-- [ ] Pemilik hanya menanggapi pemesanan untuk kost miliknya
-- [ ] Pemesanan baru untuk kost `nonaktif` ditolak.
-- [ ] Commit `part-9`
+- [x] `total_biaya` benar dan tidak bisa dimanipulasi dari form
+- [x] Kost penuh tidak bisa dipesan
+- [x] Pemilik hanya menanggapi pemesanan untuk kost miliknya
+- [x] Pemesanan baru untuk kost `nonaktif` ditolak.
+- [x] Commit `part-9`
 
 ---
 
@@ -583,10 +583,10 @@ Format tiap part: tujuan, use case, file yang boleh disentuh, checklist selesai,
 **Boleh disentuh:** `Mahasiswa/PemesananController`, `Admin/ValidasiDpController`, `resources/views/mahasiswa/pemesanan`, `resources/views/admin/validasi`, `routes/web.php`, `resources/views/layouts/admin.blade.php`, `Pemilik/KostController`, `resources/views/pemilik/kost/form.blade.php`.
 
 **Checklist**
-- [ ] Bukti hanya bisa diunggah pada status `menunggu_pembayaran` dan oleh pemilik pesanan itu
-- [ ] Transisi status hanya mengikuti alur di bagian 3 (coba lompat status lewat URL, harus ditolak)
-- [ ] `kamar_tersedia` berkurang sekali saja dan tidak negatif
-- [ ] Commit `part-10`
+- [x] Bukti hanya bisa diunggah pada status `menunggu_pembayaran` dan oleh pemilik pesanan itu
+- [x] Transisi status hanya mengikuti alur di bagian 3 (coba lompat status lewat URL, harus ditolak)
+- [x] `kamar_tersedia` berkurang sekali saja dan tidak negatif
+- [x] Commit `part-10`
 
 ---
 
@@ -594,9 +594,13 @@ Format tiap part: tujuan, use case, file yang boleh disentuh, checklist selesai,
 
 **Use case:** Tulis ulasan.
 
-**Dikerjakan:** mahasiswa dapat menulis ulasan (`nilai` 1 sampai 5, `komentar`) hanya untuk pemesanan berstatus `dibayar`, satu ulasan per pemesanan. Ulasan tampil di halaman detail kost beserta rata-rata nilai.
+**Dikerjakan:**
+- mahasiswa dapat menulis ulasan (`nilai` 1 sampai 5, `komentar`) hanya untuk pemesanan berstatus `dibayar`, satu ulasan per pemesanan. Ulasan tampil di halaman detail kost beserta rata-rata nilai.
+- Tampilkan tautan Tulis ulasan pada halaman status pemesanan yang sudah
+  dibayar. Rata-rata nilai ditampilkan dengan satu angka di belakang koma;
+  jika belum ada ulasan, tampilkan pesan “Belum ada ulasan”.
 
-**Boleh disentuh:** `Mahasiswa/UlasanController`, `resources/views/mahasiswa/ulasan`, halaman detail kost, `routes/web.php`.
+**Boleh disentuh:** `Mahasiswa/UlasanController`, `resources/views/mahasiswa/ulasan`,`resources/views/mahasiswa/pemesanan/show.blade.php`, halaman detail kost, `routes/web.php`.
 
 **Checklist**
 - [ ] Ulasan kedua untuk pemesanan yang sama ditolak

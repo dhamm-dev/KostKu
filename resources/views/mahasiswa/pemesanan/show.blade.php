@@ -22,6 +22,10 @@
         <p>Pemesanan ditolak.</p>
     @endif
 
+    @if ($pemesanan->status_pemesanan === 'dibayar' && ! $pemesanan->ulasan)
+        <a href="{{ route('mahasiswa.ulasan.create', $pemesanan->id_pemesanan) }}" class="btn btn-kostku py-3">Tulis ulasan</a>
+    @endif
+
     @if ($pemesanan->status_pemesanan === 'menunggu_pembayaran')
         <h2 class="h5 mt-4">Unggah bukti pembayaran</h2>
         <p>Pilih berkas JPG, JPEG, PNG, atau PDF dengan ukuran maksimal 2 MB.</p>

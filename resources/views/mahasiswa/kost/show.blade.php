@@ -53,6 +53,7 @@
         @if ($kost->ulasan->isEmpty())
             <p>Belum ada ulasan.</p>
         @else
+            <p>Rata-rata nilai: {{ number_format($rataRataUlasan, 1, ',', '.') }} dari 5</p>
             @foreach ($kost->ulasan as $ulasan)
                 <article class="border rounded p-3 mb-2">
                     <h3 class="h6">{{ $ulasan->pengguna->nama_pengguna }}</h3>
