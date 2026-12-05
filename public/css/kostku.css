@@ -1,47 +1,94 @@
-.publik {
-    min-height: 100vh;
-    display: flex;
-    flex-direction: column;
-    background: #fbf5ef;
-    color: #26170f;
+:root{
+  --kk-bg:#FFF7F1; --kk-surface:#FFFFFF; --kk-field:#FAF4F0; --kk-tan:#DDC6BA; --kk-sand:#F3E6DC;
+  --kk-ink:#2C1B13; --kk-muted:#5A4A42; --kk-line:#E9D8CE; --kk-star:#F2A900;
+  --kk-ok:#1E6A48; --kk-ok-bg:#E4F3EC; --kk-warn:#8A5200; --kk-warn-bg:#FFF1D6;
+  --kk-bad:#B3261E; --kk-bad-bg:#FDE7E5; --kk-info:#1F5F99; --kk-info-bg:#E3EEF9;
+  --kk-r-sm:.5rem; --kk-r-md:.75rem; --kk-r-lg:1rem; --kk-r-xl:1.5rem;
+  --kk-shadow-sm:0 2px 8px rgba(44,27,19,.08); --kk-shadow:0 10px 30px rgba(44,27,19,.10);
+  --kk-font:"Plus Jakarta Sans","Poppins",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --bs-primary:#2C1B13; --bs-primary-rgb:44,27,19;
 }
+.layout-publik{background:var(--kk-bg);color:var(--kk-ink);font-family:var(--kk-font);font-weight:500;line-height:1.6}
+.layout-publik h1,.layout-publik h2,.layout-publik h3{font-weight:800;line-height:1.1;letter-spacing:-.01em}
+.layout-publik :focus-visible{outline:3px solid var(--kk-ink);outline-offset:2px}
+.kk-container{max-width:1200px;margin-inline:auto;padding-inline:1rem}
+.kk-h1{font-size:clamp(2.25rem,4.5vw + .5rem,4.25rem);line-height:1.08}
+.kk-section{padding:3rem 0}
+.kk-section-alt{background:var(--kk-sand)}
+@media(min-width:992px){.kk-section{padding:5rem 0}}
+.kk-muted{color:var(--kk-muted)}
 
-.publik-header { border-bottom: 1px solid #dfd0c4; }
-.publik-nav { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 5rem; }
-.publik-brand { color: #26170f; font-weight: 800; font-size: 1.35rem; text-decoration: none; letter-spacing: .04em; }
-.publik-nav-actions { display: flex; align-items: center; flex-wrap: wrap; gap: .75rem; justify-content: flex-end; }
-.publik-brand, .publik-login, .publik-nav-actions .btn { display: inline-flex; align-items: center; justify-content: center; min-width: 44px; min-height: 44px; }
-.publik-login { color: #26170f; font-weight: 600; padding: .65rem .5rem; }
-.publik-nama { overflow-wrap: anywhere; }
-.btn-kostku { background: #302017; border: 1px solid #302017; color: #fff; }
-.btn-kostku:hover, .btn-kostku:focus-visible { background: #513426; border-color: #513426; color: #fff; }
-.btn-kostku-outline { border: 1px solid #302017; color: #302017; }
-.btn-kostku-outline:hover, .btn-kostku-outline:focus-visible { background: #302017; color: #fff; }
-.publik-main { flex: 1; padding-top: 4rem; padding-bottom: 5rem; }
-.publik-footer { border-top: 1px solid #dfd0c4; padding: 1.5rem 0; font-weight: 700; }
-.publik-footer span { font-weight: 400; margin-left: .75rem; }
-.publik-intro { max-width: 45rem; }
-.publik-intro h1 { font-size: clamp(2.2rem, 5vw, 4rem); font-weight: 800; line-height: 1.1; }
-.publik-intro p { max-width: 36rem; font-size: 1.1rem; line-height: 1.6; }
-.kartu-kost { border-color: #dfd0c4; overflow: hidden; }
-.kartu-kost-foto, .kartu-kost-kosong { aspect-ratio: 8 / 5; object-fit: cover; }
-.kartu-kost-kosong { display: grid; place-items: center; background: #e7d7ca; color: #4a3124; }
-.kartu-kost .card-footer a { display: inline-flex; align-items: center; min-width: 44px; min-height: 44px; }
-.app-sidebar .sidebar-brand { min-height: 4rem; }
-.app-sidebar .nav-link.active { background-color: #493024; color: #fff; }
-.app-header .container-fluid { flex-wrap: nowrap; }
-.dasbor-nama { min-width: 0; overflow-wrap: anywhere; }
-.dasbor-keluar { flex-shrink: 0; padding-left: .75rem; }
-@media (max-width: 991.98px) {
-    .app-sidebar.offcanvas-lg { left: 0; margin-left: 0; z-index: 1045; }
-}
-button, a[href] { cursor: pointer; }
-button:disabled { cursor: not-allowed; }
-button:focus-visible, a:focus-visible { outline: 3px solid #a35826; outline-offset: 3px; }
+.btn-kk,.btn-kostku{background:var(--kk-ink);border:1px solid var(--kk-ink);color:var(--kk-bg);border-radius:var(--kk-r-sm);padding:.7rem 1.4rem;font-weight:600}
+.btn-kk:hover,.btn-kk:focus,.btn-kostku:hover,.btn-kostku:focus-visible{background:#43291D;border-color:#43291D;color:#fff}
+.btn-kk-ghost,.btn-kostku-outline{background:transparent;color:var(--kk-ink);border:1.5px solid var(--kk-ink);border-radius:var(--kk-r-sm);padding:.65rem 1.35rem;font-weight:600}
+.btn-kk-ghost:hover,.btn-kk-ghost:focus,.btn-kostku-outline:hover,.btn-kostku-outline:focus-visible{background:var(--kk-ink);color:var(--kk-bg)}
 
-@media (max-width: 575.98px) {
-    .publik-nav { padding-top: .75rem; padding-bottom: .75rem; }
-    .publik-nav-actions { gap: .4rem; }
-    .publik-main { padding-top: 2.5rem; padding-bottom: 3rem; }
-    .publik-footer span { display: block; margin: .25rem 0 0; }
+.kk-search{background:var(--kk-tan);border-radius:var(--kk-r-xl);padding:1.25rem;box-shadow:var(--kk-shadow)}
+.kk-field{background:var(--kk-field);border:1px solid transparent;border-radius:var(--kk-r-md);padding:.75rem 1rem;font-weight:600;color:var(--kk-ink)}
+.kk-field::placeholder{color:var(--kk-muted)}
+.kk-field:focus{border-color:var(--kk-ink);box-shadow:none}
+.kk-card{background:var(--kk-tan);border-radius:var(--kk-r-lg);overflow:hidden;box-shadow:var(--kk-shadow-sm);height:100%}
+.kk-card img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover}
+.kk-tile{background:var(--kk-tan);border-radius:var(--kk-r-lg);padding:1.5rem}
+.kk-icon{display:inline-flex;align-items:center;justify-content:center;width:2.75rem;height:2.75rem;border-radius:var(--kk-r-sm);background:var(--kk-ink);color:var(--kk-bg)}
+
+.kk-badge{display:inline-flex;align-items:center;gap:.35rem;border-radius:999px;padding:.2rem .7rem;font-size:.8125rem;font-weight:600}
+.kk-badge-ok{color:var(--kk-ok);background:var(--kk-ok-bg)}
+.kk-badge-warn{color:var(--kk-warn);background:var(--kk-warn-bg)}
+.kk-badge-bad{color:var(--kk-bad);background:var(--kk-bad-bg)}
+.kk-badge-info{color:var(--kk-info);background:var(--kk-info-bg)}
+.kk-badge-netral{color:var(--kk-ink);background:var(--kk-sand)}
+
+.publik{min-height:100vh;display:flex;flex-direction:column;background:var(--kk-bg);color:var(--kk-ink)}
+.publik-header{background:var(--kk-bg)}
+.publik-nav{display:flex;align-items:center;gap:1rem;min-height:4.5rem}
+.publik-brand{color:var(--kk-ink);font-weight:800;font-size:1.35rem;text-decoration:none;letter-spacing:.04em}
+.publik-brand:hover,.publik-brand:focus{color:var(--kk-ink)}
+.publik-nav .nav-link{color:var(--kk-ink);font-weight:600;display:inline-flex;align-items:center;min-width:44px;min-height:44px}
+.publik-nav .nav-link:hover,.publik-nav .nav-link:focus{color:var(--kk-ink)}
+.publik-nav .nav-link[aria-current="page"]{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:.35rem}
+.publik-nav-actions{display:flex;align-items:center;flex-wrap:wrap;gap:.75rem;justify-content:flex-end}
+.publik-nav .navbar-toggler{min-width:44px;min-height:44px}
+.publik-brand,.publik-login,.publik-nav-actions .btn{display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px}
+.publik-login{color:var(--kk-ink);font-weight:600;padding:.65rem .5rem;text-decoration:none}
+.publik-login:hover,.publik-login:focus{color:var(--kk-ink)}
+.publik-nama{overflow-wrap:anywhere}
+.publik-main{flex:1;padding-top:2rem;padding-bottom:3rem}
+.publik-intro{max-width:45rem}
+.publik-intro h1{font-size:clamp(2.25rem,4.5vw + .5rem,4.25rem);font-weight:800;line-height:1.08}
+.publik-intro p{max-width:36rem;font-size:1.1rem;line-height:1.6}
+
+.kartu-kost{background:var(--kk-tan);border:0;border-radius:var(--kk-r-lg);overflow:hidden;box-shadow:var(--kk-shadow-sm)}
+.kartu-kost-foto,.kartu-kost-kosong{aspect-ratio:4/3;object-fit:cover;width:100%}
+.kartu-kost-kosong{display:grid;place-items:center;background:var(--kk-sand);color:var(--kk-muted)}
+.kartu-kost .card-footer a{display:inline-flex;align-items:center;min-width:44px;min-height:44px}
+
+.kk-footer{background:var(--kk-ink);color:#E9D8CE;padding:1.5rem 0}
+.kk-footer a{color:#E9D8CE}
+.publik-footer{background:var(--kk-ink);color:#E9D8CE;padding:1.5rem 0}
+.publik-footer a{color:#E9D8CE;display:inline-flex;align-items:center;min-width:44px;min-height:44px}
+.layout-publik .publik-footer a:focus-visible{outline:3px solid var(--kk-bg);outline-offset:2px}
+.publik-footer span{font-weight:400;margin-left:.75rem}
+
+.kk-flash{border:0;border-radius:var(--kk-r-md);padding:1rem 4.5rem 1rem 1.25rem;margin-bottom:1rem}
+.kk-flash.kk-badge-ok{background:var(--kk-ok-bg);color:var(--kk-ok)}
+.kk-flash.kk-badge-bad{background:var(--kk-bad-bg);color:var(--kk-bad)}
+.kk-flash.kk-badge-info{background:var(--kk-info-bg);color:var(--kk-info)}
+.kk-flash .btn-close{filter:none}
+
+.app-sidebar .sidebar-brand{min-height:4rem}
+.app-sidebar .nav-link.active{background-color:var(--kk-ink);color:var(--kk-bg)}
+.app-header .container-fluid{flex-wrap:nowrap}
+.dasbor-nama{min-width:0;overflow-wrap:anywhere}
+.dasbor-keluar{flex-shrink:0;padding-left:.75rem}
+@media(max-width:991.98px){.app-sidebar.offcanvas-lg{left:0;margin-left:0;z-index:1045}}
+button,a[href]{cursor:pointer}
+button:disabled{cursor:not-allowed}
+button:focus-visible,a:focus-visible{outline:3px solid var(--kk-ink);outline-offset:3px}
+
+@media(max-width:575.98px){
+  .publik-nav{padding-top:.75rem;padding-bottom:.75rem;flex-wrap:wrap}
+  .publik-nav-actions{gap:.4rem;width:100%;justify-content:flex-start}
+  .publik-main{padding-top:1.5rem;padding-bottom:2.5rem}
+  .publik-footer span{display:block;margin:.25rem 0 0}
 }

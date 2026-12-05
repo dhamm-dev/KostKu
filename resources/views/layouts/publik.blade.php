@@ -6,35 +6,72 @@
     <title>@yield('judul') | KOSTKU</title>
     <link rel="stylesheet" href="{{ asset('assets/bootstrap/dist/css/bootstrap.min.css') }}">
     <link rel="stylesheet" href="{{ asset('css/kostku.css') }}">
+    <script src="{{ asset('assets/bootstrap/dist/js/bootstrap.bundle.min.js') }}" defer></script>
 </head>
-<body class="publik">
+<body class="publik layout-publik">
     <header class="publik-header">
-        <nav class="container publik-nav" aria-label="Navigasi utama">
-            <a class="publik-brand flex-shrink-0" href="{{ url('/') }}">KOSTKU</a>
-            <div class="publik-nav-actions">
-                @auth
-                    @if (auth()->user()->peran === 'mahasiswa')
-                        <a class="publik-login" href="{{ route('mahasiswa.survei.index') }}">Survei saya</a>
-                        <a class="publik-login" href="{{ route('mahasiswa.pemesanan.index') }}">Pemesanan saya</a>
+        <nav class="kk-container publik-nav navbar navbar-expand-md" aria-label="Navigasi utama">
+            <a class="publik-brand navbar-brand flex-shrink-0" href="{{ url('/') }}">KOSTKU</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu-publik" aria-controls="menu-publik" aria-expanded="false">
+                <span class="navbar-toggler-icon" aria-hidden="true"></span> Menu
+            </button>
+            <div class="collapse navbar-collapse" id="menu-publik">
+                <ul class="navbar-nav mx-auto">
+                    <li class="nav-item">
+                        @if (auth()->check() && auth()->user()->peran === 'admin')
+                            <a class="nav-link" href="{{ url('/admin') }}">Dasbor</a>
+                        @elseif (auth()->check() && auth()->user()->peran === 'pemilik')
+                            <a class="nav-link" href="{{ url('/pemilik') }}">Dasbor</a>
+                        @else
+                            <a class="nav-link @if (request()->is('/')) active @endif" href="{{ url('/') }}" @if (request()->is('/')) aria-current="page" @endif>Beranda</a>
+                        @endif
+                    </li>
+                    @if (! auth()->check() || auth()->user()->peran === 'mahasiswa')
+                        <li class="nav-item">
+                            <a class="nav-link" href="{{ url('/') }}">Cari Kost</a>
+                        </li>
                     @endif
-                    <span class="publik-nama">{{ auth()->user()->nama_pengguna }}</span>
-                    <form method="POST" action="{{ route('logout') }}">
-                        @csrf
-                        <button class="btn btn-kostku-outline" type="submit">Keluar</button>
-                    </form>
-                @else
-                    <a class="publik-login" href="{{ route('login') }}">Masuk</a>
-                    <a class="btn btn-kostku" href="{{ route('registrasi') }}">Daftar</a>
-                @endauth
+                </ul>
+                <div class="publik-nav-actions">
+                    @auth
+                        @if (auth()->user()->peran === 'mahasiswa')
+                            <a class="publik-login" href="{{ route('mahasiswa.survei.index') }}">Survei Saya</a>
+                            <a class="publik-login" href="{{ route('mahasiswa.pemesanan.index') }}">Pesanan Saya</a>
+                        @endif
+                        <span class="publik-nama">{{ auth()->user()->nama_pengguna }}</span>
+                        <form method="POST" action="{{ route('logout') }}">
+                            @csrf
+                            <button class="btn btn-kk-ghost" type="submit">Keluar</button>
+                        </form>
+                    @else
+                        <a class="publik-login" href="{{ route('login') }}">Masuk</a>
+                        <a class="btn btn-kk" href="{{ route('registrasi') }}">Daftar</a>
+                    @endauth
+                </div>
             </div>
         </nav>
     </header>
-    <main class="container publik-main">
+    <main class="kk-container publik-main">
         @include('components.pesan-flash')
         @yield('isi')
     </main>
-    <footer class="publik-footer">
-        <div class="container">KOSTKU <span>Temukan tempat tinggal selama kuliah.</span></div>
+    <footer class="kk-footer publik-footer">
+        <div class="kk-container d-flex flex-wrap justify-content-between align-items-center gap-2">
+            <div><strong>KOSTKU</strong><span>Temukan tempat tinggal selama kuliah.</span></div>
+            <div class="d-flex flex-wrap gap-3">
+                @if (auth()->check() && auth()->user()->peran === 'admin')
+                    <a href="{{ url('/admin') }}">Dasbor</a>
+                @elseif (auth()->check() && auth()->user()->peran === 'pemilik')
+                    <a href="{{ url('/pemilik') }}">Dasbor</a>
+                @else
+                    <a href="{{ url('/') }}">Beranda</a>
+                @endif
+                @if (! auth()->check() || auth()->user()->peran === 'mahasiswa')
+                    <a href="{{ url('/') }}">Cari Kost</a>
+                @endif
+                <span>Proyek UAS Kelompok 1</span>
+            </div>
+        </div>
     </footer>
 </body>
 </html>

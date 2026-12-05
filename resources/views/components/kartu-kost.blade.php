@@ -1,18 +1,20 @@
-<article class="card kartu-kost h-100">
+<article class="card kartu-kost kk-card h-100 position-relative">
     @if ($fotoUrl)
-        <img src="{{ $fotoUrl }}" class="card-img-top kartu-kost-foto" alt="{{ $nama }}" width="640" height="400" loading="lazy">
+        <img src="{{ $fotoUrl }}" class="card-img-top kartu-kost-foto" alt="Foto kost {{ $nama }}" width="640" height="400" loading="lazy">
     @else
         <div class="kartu-kost-kosong">Foto belum tersedia</div>
     @endif
     <div class="card-body">
-        <h2 class="h5 card-title text-break">{{ $nama }}</h2>
+        <h3 class="h6 card-title text-break">{{ $nama }}</h3>
         @if ($status === 'nonaktif')
-            <p><span class="badge text-bg-secondary">Nonaktif</span></p>
+            @include('components.badge-status', ['status' => $status])
         @endif
-        <p class="card-text text-break">{{ $alamat }}</p>
-        <p class="fw-semibold mb-0">{{ $harga }}</p>
+        <p class="kk-muted small text-break mb-1">{{ $alamat }}</p>
+        <p class="fw-bold mb-0">{{ $harga }}</p>
     </div>
     @if ($url)
-        <div class="card-footer bg-transparent border-0 pb-3"><a href="{{ $url }}">Lihat detail</a></div>
+        <div class="card-footer bg-transparent border-0 pb-3">
+            <a href="{{ $url }}" class="btn btn-kk-ghost stretched-link">Lihat Detail</a>
+        </div>
     @endif
 </article>

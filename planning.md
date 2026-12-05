@@ -655,3 +655,33 @@ Prompt yang disarankan:
 Untuk meminta perubahan di luar rencana:
 
 > Saya ingin mengubah rencana: [isi perubahan]. Jangan ubah kode dulu. Bahas di kost-plan, lalu saya sendiri yang memperbarui `planning.md` setelah setuju.
+
+### Tahap A — Penyesuaian layout bersama
+
+**Tujuan:** menyesuaikan layout publik dan komponen bersama dengan
+`referensi/DESIGN.md`, tanpa mengubah fungsi atau menambah use case.
+
+**Dikerjakan**
+- Sesuaikan navbar dan footer publik serta token CSS dengan desain yang dipilih.
+- Sesuaikan tampilan komponen `kartu-kost`, `badge-status`, dan `pesan-flash`
+  tanpa mengubah aturan status atau fungsi yang ada.
+- Jaga agar komponen bersama tetap dapat digunakan pada halaman publik,
+  mahasiswa, serta dasbor admin dan pemilik.
+- Pakai font sistem tanpa unduhan (D1) dan wordmark teks KOSTKU (D3).
+- Uji navigasi dan tampilan pada ponsel serta desktop, termasuk keyboard.
+
+**Boleh disentuh:** `resources/views/layouts/publik.blade.php`,
+`resources/views/components/kartu-kost.blade.php`,
+`resources/views/components/badge-status.blade.php`,
+`resources/views/components/pesan-flash.blade.php`,
+`public/css/kostku.css`.
+
+**Checklist**
+- [ ] Navbar dan footer publik dapat digunakan sesuai peran.
+- [ ] Komponen tetap tampil benar di halaman publik dan dasbor.
+- [ ] Tampilan ponsel, desktop, dan navigasi keyboard diperiksa.
+- [ ] Perubahan fungsi, status, PDM, dan fitur di luar rencana tidak ada.
+- [ ] Review dan commit dengan pesan `design: layout bersama`.
+
+**Larangan khusus:** jangan mengubah controller, rute, migration, data,
+struktur dasbor AdminLTE, atau halaman fitur pada tahap ini.
