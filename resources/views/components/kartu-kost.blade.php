@@ -15,7 +15,7 @@
         @else
             <p class="small mb-2"><span class="kk-badge kk-badge-bad"><span aria-hidden="true">!</span> Penuh</span></p>
         @endif
-        <p class="fw-bold mb-0">Rp {{ number_format((float) $kost->harga_bulanan, 2, ',', '.') }} <small class="fw-normal">/ bulan</small></p>
+        <p class="fw-bold mb-0">Rp {{ number_format((float) $kost->harga_bulanan, 0, ',', '.') }} <small class="fw-normal">/ bulan</small></p>
     </div>
     <div class="card-footer bg-transparent border-0 pb-3"><a href="{{ $url }}" class="btn btn-kk-ghost stretched-link">Lihat Detail</a></div>
 </article>

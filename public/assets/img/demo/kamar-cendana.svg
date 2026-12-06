@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600">
+  <rect width="800" height="430" fill="#F5ECE4"/>
+  <rect y="430" width="800" height="170" fill="#D5BCAA"/>
+  <!-- Jendela tirai -->
+  <rect x="90" y="95" width="180" height="205" rx="6" fill="#DDF0FB" stroke="#5A4A42" stroke-width="6"/>
+  <rect x="85" y="90" width="55" height="225" rx="4" fill="#D6B49E"/>
+  <rect x="220" y="90" width="55" height="225" rx="4" fill="#D6B49E"/>
+  <!-- Rak buku & hiasan dinding -->
+  <rect x="340" y="115" width="170" height="14" rx="3" fill="#8D6144"/>
+  <rect x="355" y="75" width="22" height="40" fill="#C97C63"/><rect x="382" y="80" width="18" height="35" fill="#6F907E"/><rect x="405" y="72" width="24" height="43" fill="#E0B15A"/>
+  <!-- Tempat tidur putri nuansa krem-sage -->
+  <rect x="260" y="295" width="330" height="135" rx="10" fill="#8D6144" stroke="#4D3321" stroke-width="4"/>
+  <rect x="270" y="255" width="310" height="90" rx="12" fill="#FFFFFF" stroke="#D8C9BE" stroke-width="3"/>
+  <rect x="270" y="305" width="310" height="80" rx="8" fill="#C69C8E"/>
+  <rect x="285" y="268" width="95" height="36" rx="10" fill="#FFF7F1" stroke="#C9B2A4" stroke-width="2"/>
+  <!-- Meja nakas & lampu tidur -->
+  <rect x="615" y="325" width="95" height="105" rx="6" fill="#A67656" stroke="#4D3321" stroke-width="3"/>
+  <polygon points="642,295 682,295 692,320 632,320" fill="#F2D194" stroke="#B68B4C" stroke-width="2"/>
+  <rect x="658" y="320" width="8" height="12" fill="#5A4A42"/>
+  <!-- Karpet -->
+  <rect x="220" y="465" width="390" height="75" rx="20" fill="#EFE0D4" stroke="#C9B2A4" stroke-width="3"/>
+</svg>

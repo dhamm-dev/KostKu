@@ -16,6 +16,7 @@
                         <h2 class="h5 text-break">{{ $survei->kost->nama_kost }}</h2>
                         @include('components.badge-status', ['status' => $survei->status_pengajuan])
                         <p class="mt-3 mb-1">Mahasiswa: {{ $survei->pengguna->nama_pengguna }}</p>
+                        <p class="mb-1">Nomor HP: <strong>{{ $survei->pengguna->nomor_telepon }}</strong></p>
                         <p class="mb-1">Tanggal: {{ $survei->tanggal_survei }}</p>
                         <p class="mb-1">Jam: {{ $survei->jam_survei }}</p>
                         @if ($survei->catatan !== null && $survei->catatan !== '')<p class="mb-2 text-break">Catatan: {{ $survei->catatan }}</p>@endif

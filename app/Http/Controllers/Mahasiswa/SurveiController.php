@@ -6,25 +6,27 @@ use App\Http\Controllers\Controller;
 use App\Models\Kost;
 use App\Models\PengajuanSurvei;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Carbon;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\ValidationException;
 
 class SurveiController extends Controller
 {
     public function index(Request $request)
     {
-        $daftarSurvei = PengajuanSurvei::with('kost')
+        $daftarSurvei = PengajuanSurvei::with('kost.pengguna')
             ->where('id_pengguna', $request->user()->id_pengguna)
             ->orderByDesc('id_survei')
             ->get();
 
-        return view('mahasiswa.survei.index', compact('daftarSurvei'));
+        $hariIni = Carbon::now('Asia/Jakarta')->toDateString();
+
+        return view('mahasiswa.survei.index', compact('daftarSurvei', 'hariIni'));
     }
 
     public function create(int $id)
     {
-        $kost = Kost::whereKey($id)->firstOrFail();
+        $kost = Kost::with(['foto', 'pengguna'])->whereKey($id)->firstOrFail();
         if ($kost->status_kost !== 'terverifikasi') {
             return redirect()->route('mahasiswa.survei.index')->with('gagal', 'Kost tidak menerima pengajuan survei baru.');
         }
@@ -57,7 +59,6 @@ class SurveiController extends Controller
                 'catatan.string' => 'Catatan harus berupa teks.',
             ]);
         } catch (ValidationException $exception) {
-            // Jika status berubah selama validasi, arahkan ke halaman yang tetap dapat dibuka.
             if (! Kost::whereKey($id)->where('status_kost', 'terverifikasi')->exists()) {
                 return redirect()->route('mahasiswa.survei.index')->with('gagal', 'Kost tidak menerima pengajuan survei baru.');
             }
@@ -67,7 +68,6 @@ class SurveiController extends Controller
         }
 
         $tersimpan = DB::transaction(function () use ($request, $id, $data) {
-            // Kunci kost agar perubahan ke nonaktif tidak mendahului penyimpanan survei.
             $kost = Kost::whereKey($id)->lockForUpdate()->firstOrFail();
             if ($kost->status_kost !== 'terverifikasi') {
                 return false;
@@ -90,5 +90,33 @@ class SurveiController extends Controller
         }
 
         return redirect()->route('mahasiswa.survei.index')->with('sukses', 'Pengajuan survei berhasil dikirim.');
+    }
+
+    public function batalkan(Request $request, int $id)
+    {
+        $survei = PengajuanSurvei::where('id_pengguna', $request->user()->id_pengguna)
+            ->whereKey($id)
+            ->firstOrFail();
+
+        $hariIni = Carbon::now('Asia/Jakarta')->toDateString();
+
+        if (! in_array($survei->status_pengajuan, ['menunggu', 'disetujui'], true)) {
+            return redirect()->route('mahasiswa.survei.index')->with('gagal', 'Pengajuan survei ini tidak dapat dibatalkan.');
+        }
+
+        if ($survei->status_pengajuan === 'disetujui' && $survei->tanggal_survei < $hariIni) {
+            return redirect()->route('mahasiswa.survei.index')->with('gagal', 'Jadwal survei yang sudah lewat tidak dapat dibatalkan.');
+        }
+
+        $berubah = PengajuanSurvei::whereKey($survei->id_survei)
+            ->where('id_pengguna', $request->user()->id_pengguna)
+            ->whereIn('status_pengajuan', ['menunggu', 'disetujui'])
+            ->update(['status_pengajuan' => 'dibatalkan']);
+
+        if (! $berubah) {
+            return redirect()->route('mahasiswa.survei.index')->with('gagal', 'Status survei sudah berubah.');
+        }
+
+        return redirect()->route('mahasiswa.survei.index')->with('sukses', 'Pengajuan survei berhasil dibatalkan.');
     }
 }

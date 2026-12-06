@@ -10,7 +10,7 @@ class Pemesanan extends Model
     protected $primaryKey = 'id_pemesanan';
     public const CREATED_AT = 'dibuat_pada';
     public const UPDATED_AT = null;
-    protected $fillable = ['id_pengguna', 'id_kost', 'tanggal_mulai', 'durasi_bulan', 'total_biaya', 'bukti_pembayaran', 'status_pemesanan'];
+    protected $fillable = ['id_pengguna', 'id_kost', 'tanggal_mulai', 'durasi_bulan', 'total_biaya', 'metode_pembayaran', 'bukti_pembayaran', 'status_pemesanan'];
 
     public function pengguna()
     {

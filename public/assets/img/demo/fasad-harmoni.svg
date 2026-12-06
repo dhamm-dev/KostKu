@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600">
+  <defs>
+    <linearGradient id="sky2" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#CBE4F7"/><stop offset="100%" stop-color="#F6ECE2"/></linearGradient>
+  </defs>
+  <rect width="800" height="450" fill="url(#sky2)"/>
+  <rect y="450" width="800" height="150" fill="#B8AA9E"/>
+  <!-- Pohon latar -->
+  <circle cx="110" cy="300" r="85" fill="#6B9467"/><circle cx="705" cy="280" r="95" fill="#5D865A"/>
+  <!-- Gedung Kost 2 Lantai -->
+  <rect x="130" y="130" width="540" height="320" rx="6" fill="#FFF9F3" stroke="#2C1B13" stroke-width="5"/>
+  <polygon points="105,135 400,52 695,135" fill="#B66A4A" stroke="#2C1B13" stroke-width="5" stroke-linejoin="round"/>
+  <!-- Balkon lantai 2 -->
+  <rect x="150" y="275" width="500" height="16" fill="#DDC6BA" stroke="#2C1B13" stroke-width="3"/>
+  <rect x="165" y="240" width="470" height="35" fill="none" stroke="#2C1B13" stroke-width="4"/>
+  <!-- Jendela & Pintu Lt 2 -->
+  <rect x="190" y="165" width="95" height="105" rx="4" fill="#9DC4DC" stroke="#4D3321" stroke-width="5"/>
+  <rect x="352" y="165" width="95" height="105" rx="4" fill="#9DC4DC" stroke="#4D3321" stroke-width="5"/>
+  <rect x="515" y="165" width="95" height="105" rx="4" fill="#9DC4DC" stroke="#4D3321" stroke-width="5"/>
+  <!-- Pintu & Jendela Lt 1 -->
+  <rect x="190" y="315" width="75" height="135" fill="#8C5939" stroke="#2C1B13" stroke-width="4"/>
+  <rect x="285" y="325" width="80" height="80" fill="#9DC4DC" stroke="#4D3321" stroke-width="5"/>
+  <rect x="430" y="315" width="75" height="135" fill="#8C5939" stroke="#2C1B13" stroke-width="4"/>
+  <rect x="525" y="325" width="80" height="80" fill="#9DC4DC" stroke="#4D3321" stroke-width="5"/>
+  <!-- Papan nama kost -->
+  <rect x="320" y="96" width="160" height="28" rx="6" fill="#2C1B13"/>
+  <text x="400" y="115" text-anchor="middle" fill="#FFF7F1" font-family="sans-serif" font-size="14" font-weight="bold">KOST HARMONI</text>
+  <!-- Tanaman depan -->
+  <rect x="150" y="425" width="500" height="25" fill="#5D865A"/>
+</svg>

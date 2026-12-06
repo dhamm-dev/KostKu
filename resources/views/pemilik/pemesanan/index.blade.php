@@ -16,9 +16,13 @@
                         <h2 class="h5 text-break">{{ $pemesanan->kost->nama_kost }}</h2>
                         @include('components.badge-status', ['status' => $pemesanan->status_pemesanan])
                         <p class="mt-3 mb-1 text-break">Mahasiswa: {{ $pemesanan->pengguna->nama_pengguna }}</p>
+                        <p class="mb-1">Nomor HP: <strong>{{ $pemesanan->pengguna->nomor_telepon }}</strong></p>
                         <p class="mb-1">Tanggal mulai: {{ $pemesanan->tanggal_mulai }}</p>
                         <p class="mb-1">Durasi: {{ $pemesanan->durasi_bulan }} bulan</p>
-                        <p class="mb-1">Total biaya: Rp {{ number_format((float) $pemesanan->total_biaya, 2, ',', '.') }}</p>
+                        <p class="mb-1">Total biaya: Rp {{ number_format((float) $pemesanan->total_biaya, 0, ',', '.') }}</p>
+                        @if ($pemesanan->metode_pembayaran)
+                            <p class="mb-1">Metode bayar: {{ $pemesanan->metode_pembayaran }}</p>
+                        @endif
                         @if ($pemesanan->status_pemesanan === 'menunggu_respon')
                             <div class="d-flex flex-wrap gap-2 mt-3">
                                 <form method="POST" action="{{ route('pemilik.pemesanan.setujui', $pemesanan->id_pemesanan) }}">

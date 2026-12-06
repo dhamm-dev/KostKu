@@ -13,16 +13,18 @@
     <form method="POST" action="{{ url('/registrasi') }}">
         @csrf
         <div class="mb-3">
-            <label for="nama_pengguna" class="form-label">Nama</label>
-            <input id="nama_pengguna" name="nama_pengguna" type="text" class="form-control kk-field" value="{{ old('nama_pengguna') }}" maxlength="100" autocomplete="name" required>
+            <label for="nama_pengguna" class="form-label">Nama Lengkap (Nama Asli)</label>
+            <input id="nama_pengguna" name="nama_pengguna" type="text" class="form-control kk-field" value="{{ old('nama_pengguna') }}" minlength="3" maxlength="100" autocomplete="name" required>
+            <div class="form-text">Gunakan nama asli sesuai identitas.</div>
         </div>
         <div class="mb-3">
             <label for="email" class="form-label">Email</label>
             <input id="email" name="email" type="email" class="form-control kk-field" value="{{ old('email') }}" maxlength="100" autocomplete="email" required>
         </div>
         <div class="mb-3">
-            <label for="nomor_telepon" class="form-label">Nomor telepon</label>
-            <input id="nomor_telepon" name="nomor_telepon" type="tel" class="form-control kk-field" value="{{ old('nomor_telepon') }}" maxlength="20" autocomplete="tel" required>
+            <label for="nomor_telepon" class="form-label">Nomor HP / Telepon</label>
+            <input id="nomor_telepon" name="nomor_telepon" type="tel" class="form-control kk-field" value="{{ old('nomor_telepon') }}" maxlength="20" placeholder="081234567890" autocomplete="tel" required>
+            <div class="form-text">Contoh: 081234567890 atau +6281234567890.</div>
         </div>
         <div class="mb-3">
             <label for="password" class="form-label">Kata sandi</label>

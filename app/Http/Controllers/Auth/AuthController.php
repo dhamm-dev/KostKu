@@ -56,10 +56,13 @@ class AuthController extends Controller
 
     public function register(Request $request)
     {
+        $nomorBersih = preg_replace('/[\s\-]+/', '', (string) $request->input('nomor_telepon', ''));
+        $request->merge(['nomor_telepon' => $nomorBersih]);
+
         $data = $request->validate([
-            'nama_pengguna' => ['required', 'string', 'max:100'],
+            'nama_pengguna' => ['required', 'string', 'min:3', 'max:100', 'regex:/^[\p{L}\s.\'-]+$/u'],
             'email' => ['required', 'email', 'max:100', 'unique:pengguna,email'],
-            'nomor_telepon' => ['required', 'string', 'max:20'],
+            'nomor_telepon' => ['required', 'string', 'max:20', 'regex:/^(?:\+62|62|0)8[1-9][0-9]{7,11}$/'],
             'password' => ['bail', 'required', 'string', 'min:5', function ($attribute, $value, $fail) {
                 if (strlen($value) > 72) {
                     $fail('Kata sandi maksimal 72 byte.');
@@ -67,22 +70,27 @@ class AuthController extends Controller
             }],
             'peran' => ['required', Rule::in(['mahasiswa', 'pemilik'])],
         ], [
-            'nama_pengguna.required' => 'Nama wajib diisi.',
-            'nama_pengguna.string' => 'Nama harus berupa teks.',
-            'nama_pengguna.max' => 'Nama maksimal 100 karakter.',
+            'nama_pengguna.required' => 'Nama lengkap wajib diisi.',
+            'nama_pengguna.string' => 'Nama lengkap harus berupa teks.',
+            'nama_pengguna.min' => 'Nama lengkap minimal 3 karakter.',
+            'nama_pengguna.max' => 'Nama lengkap maksimal 100 karakter.',
+            'nama_pengguna.regex' => 'Nama lengkap harus menggunakan nama asli (huruf dan spasi).',
             'email.required' => 'Email wajib diisi.',
             'email.email' => 'Format email tidak valid.',
             'email.max' => 'Email maksimal 100 karakter.',
             'email.unique' => 'Email sudah digunakan.',
-            'nomor_telepon.required' => 'Nomor telepon wajib diisi.',
-            'nomor_telepon.string' => 'Nomor telepon harus berupa teks.',
-            'nomor_telepon.max' => 'Nomor telepon maksimal 20 karakter.',
+            'nomor_telepon.required' => 'Nomor HP wajib diisi.',
+            'nomor_telepon.string' => 'Nomor HP harus berupa teks.',
+            'nomor_telepon.max' => 'Nomor HP maksimal 20 karakter.',
+            'nomor_telepon.regex' => 'Format nomor HP tidak valid. Gunakan awalan 08 atau +628 (10–15 digit).',
             'password.required' => 'Kata sandi wajib diisi.',
             'password.string' => 'Kata sandi harus berupa teks.',
             'password.min' => 'Kata sandi minimal 5 karakter.',
             'peran.required' => 'Peran wajib dipilih.',
             'peran.in' => 'Peran yang dipilih tidak valid.',
         ]);
+
+        $data['nama_pengguna'] = trim($data['nama_pengguna']);
 
         $data['password'] = Hash::make($data['password']);
 

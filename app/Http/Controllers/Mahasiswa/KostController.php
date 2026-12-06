@@ -5,13 +5,19 @@ namespace App\Http\Controllers\Mahasiswa;
 use App\Http\Controllers\Controller;
 use App\Models\Fasilitas;
 use App\Models\Kost;
+use App\Models\Pemesanan;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Validation\Rule;
 
 class KostController extends Controller
 {
-    public function index(Request $request)
+    public function cari(Request $request)
+    {
+        return $this->index($request, true);
+    }
+
+    public function index(Request $request, bool $paksaHasil = false)
     {
         $aturan = [
             'cari' => ['nullable', 'string', 'max:100'],
@@ -45,7 +51,6 @@ class KostController extends Controller
 
         $validator = Validator::make($request->all(), $aturan, $pesan, $atribut);
 
-        // Request GET tidak diarahkan kembali agar parameter salah tidak menyebabkan loop.
         $filter = $validator->fails() ? [] : $request->validate($aturan, $pesan, $atribut);
         if (isset($filter['harga_min'], $filter['harga_max']) && (float) $filter['harga_max'] < (float) $filter['harga_min']) {
             $validator->errors()->add('harga_max', 'Harga maksimum tidak boleh kurang dari harga minimum.');
@@ -54,13 +59,12 @@ class KostController extends Controller
             $filter = [];
         }
 
-        $hasilPencarian = $request->query() !== [];
+        $hasilPencarian = $paksaHasil || $request->query() !== [];
         $query = Kost::query()
             ->whereIn('status_kost', ['terverifikasi', 'nonaktif'])
             ->with(['foto' => fn ($q) => $q->orderByDesc('foto_utama')->orderBy('id_foto')]);
 
         if (isset($filter['cari']) && $filter['cari'] !== '') {
-            // Escape wildcard LIKE agar teks yang dicari tetap literal.
             $cari = str_replace(['\\', '%', '_'], ['\\\\', '\\%', '\\_'], $filter['cari']);
             $query->where(function ($q) use ($cari) {
                 $q->where('nama_kost', 'like', '%'.$cari.'%')
@@ -89,7 +93,7 @@ class KostController extends Controller
         $kostPilihan = $hasilPencarian ? collect() : (clone $query)->where('status_kost', 'terverifikasi')
             ->orderByDesc('dibuat_pada')->orderByDesc('id_kost')->limit(6)->get();
         $daftarKost = $query->orderByDesc('dibuat_pada')->orderByDesc('id_kost')->paginate(9)->withQueryString();
-        // Siapkan data kartu di controller agar Blade hanya menampilkan hasilnya.
+
         foreach ($daftarKost->getCollection()->concat($kostPilihan) as $kost) {
             $foto = $kost->foto->first();
             $kost->foto_kartu = $foto ? asset('storage/'.$foto->lokasi_berkas) : asset('assets/img/placeholder-kost.svg');
@@ -105,7 +109,12 @@ class KostController extends Controller
 
     public function show(int $id)
     {
-        $kost = Kost::with(['foto', 'fasilitas', 'ulasan.pengguna'])
+        $kost = Kost::with([
+            'pengguna',
+            'foto' => fn ($q) => $q->orderByDesc('foto_utama')->orderBy('id_foto'),
+            'fasilitas',
+            'ulasan' => fn ($q) => $q->with('pengguna')->orderByDesc('id_ulasan'),
+        ])
             ->whereIn('status_kost', ['terverifikasi', 'nonaktif'])
             ->whereKey($id)
             ->firstOrFail();
@@ -122,6 +131,26 @@ class KostController extends Controller
             $ulasan->tanggal_tampil = $ulasan->dibuat_pada->locale('id')->translatedFormat('d M Y');
         }
 
-        return view('mahasiswa.kost.show', compact('kost', 'jarak', 'fotoUtama'));
+        $pemesananBisaDiulas = null;
+        $sudahMengulas = false;
+        if (auth()->check() && auth()->user()->peran === 'mahasiswa') {
+            $idUser = auth()->user()->id_pengguna;
+            $pemesananBisaDiulas = Pemesanan::where('id_pengguna', $idUser)
+                ->where('id_kost', $kost->id_kost)
+                ->where('status_pemesanan', 'dibayar')
+                ->whereDoesntHave('ulasan')
+                ->orderByDesc('id_pemesanan')
+                ->first();
+
+            if (! $pemesananBisaDiulas) {
+                $sudahMengulas = Pemesanan::where('id_pengguna', $idUser)
+                    ->where('id_kost', $kost->id_kost)
+                    ->where('status_pemesanan', 'dibayar')
+                    ->whereHas('ulasan')
+                    ->exists();
+            }
+        }
+
+        return view('mahasiswa.kost.show', compact('kost', 'jarak', 'fotoUtama', 'pemesananBisaDiulas', 'sudahMengulas'));
     }
 }
