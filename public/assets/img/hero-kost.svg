@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 480" width="720" height="480" role="img" aria-labelledby="judul">
+<title id="judul">Ilustrasi bangunan kost</title>
+<rect width="720" height="480" rx="24" fill="#F3E6DC"/>
+<path d="M70 407h590v20H70z" fill="#DDC6BA"/>
+<path d="M153 168 360 65l207 103v239H153z" fill="#FFF7F1" stroke="#2C1B13" stroke-width="8" stroke-linejoin="round"/>
+<path d="m122 176 238-120 238 120" fill="none" stroke="#2C1B13" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M190 213h105v85H190zM425 213h105v85H425z" fill="#DDC6BA" stroke="#2C1B13" stroke-width="7"/>
+<path d="M242 213v85m-52-43h105m182-42v85m-52-43h105" stroke="#2C1B13" stroke-width="6"/>
+<path d="M315 407V258h90v149" fill="#DDC6BA" stroke="#2C1B13" stroke-width="8"/>
+<circle cx="382" cy="336" r="5" fill="#2C1B13"/>
+<path d="M83 407c7-47 41-61 63-39 18-42 60-24 65 39M508 407c8-44 41-56 62-35 19-38 57-23 64 35" fill="#DDC6BA" stroke="#2C1B13" stroke-width="7" stroke-linejoin="round"/>
+</svg>

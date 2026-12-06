@@ -58,6 +58,27 @@
 .publik-intro h1{font-size:clamp(2.25rem,4.5vw + .5rem,4.25rem);font-weight:800;line-height:1.08}
 .publik-intro p{max-width:36rem;font-size:1.1rem;line-height:1.6}
 
+.kk-hero{min-height:24rem}
+.kk-hero-teks{max-width:32rem;font-size:1.1rem}
+.kk-hero-gambar{display:block;width:100%;height:auto}
+.kk-pencarian{position:relative;margin-top:1.5rem}
+.kk-pencarian .form-label{font-weight:600}
+.kk-pencarian .btn{min-height:44px}
+.kk-mengapa{background:var(--kk-sand);border-radius:var(--kk-r-xl);padding-inline:1.5rem}
+.kk-kosong{background:var(--kk-surface);border-radius:var(--kk-r-lg);padding:2rem;box-shadow:var(--kk-shadow-sm)}
+.kk-galeri-utama{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:var(--kk-r-lg)}
+.kk-thumb{padding:0;border:2px solid transparent;border-radius:var(--kk-r-sm);overflow:hidden;background:transparent;min-width:44px;min-height:44px}
+.kk-thumb img{display:block;width:96px;height:64px;object-fit:cover}
+.kk-thumb:hover,.kk-thumb:focus-visible{border-color:var(--kk-ink)}
+.kk-panel-aksi{background:var(--kk-surface);border-radius:var(--kk-r-lg);padding:1.5rem;box-shadow:var(--kk-shadow)}
+.kk-panel-aksi .btn{min-height:44px}
+.kk-ulasan{background:var(--kk-tan);border-radius:var(--kk-r-lg)}
+.kk-avatar{display:inline-flex;align-items:center;justify-content:center;width:2.75rem;height:2.75rem;border-radius:50%;background:var(--kk-sand);font-weight:700}
+.kk-bintang{color:var(--kk-star)}
+.kk-panel-filter{background:var(--kk-surface);border-radius:var(--kk-r-lg);padding:1rem;box-shadow:var(--kk-shadow-sm)}
+.kk-kosong img{width:96px;height:72px;object-fit:contain}
+@media(min-width:992px){.kk-panel-aksi{position:sticky;top:1.5rem}.kk-pencarian{margin-top:-2rem;z-index:1}}
+
 .kartu-kost{background:var(--kk-tan);border:0;border-radius:var(--kk-r-lg);overflow:hidden;box-shadow:var(--kk-shadow-sm)}
 .kartu-kost-foto,.kartu-kost-kosong{aspect-ratio:4/3;object-fit:cover;width:100%}
 .kartu-kost-kosong{display:grid;place-items:center;background:var(--kk-sand);color:var(--kk-muted)}

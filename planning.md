@@ -685,3 +685,32 @@ Untuk meminta perubahan di luar rencana:
 
 **Larangan khusus:** jangan mengubah controller, rute, migration, data,
 struktur dasbor AdminLTE, atau halaman fitur pada tahap ini.
+
+### Tahap B — Beranda, pencarian, dan detail kost
+
+**Tujuan:** menyesuaikan tampilan beranda, pencarian, kartu kost, dan detail
+kost dengan `referensi/DESIGN.md`.
+
+**Dikerjakan**
+- Gunakan ilustrasi SVG sederhana buatan sendiri untuk hero (D2); jangan
+  tampilkan baris statistik (D4).
+- Sesuaikan tampilan beranda, pencarian, dan detail kost dengan desain.
+- Lengkapi kartu dengan kategori, jarak, dan ketersediaan kamar dari data kost.
+- Pertahankan penyaring, paginasi, akses tamu, serta penanda kost nonaktif
+  sesuai aturan Part 7.
+- Uji tampilan ponsel dan desktop, keyboard, pencarian, dan detail kost.
+
+**Boleh disentuh:** `app/Http/Controllers/Mahasiswa/KostController.php`,
+`resources/views/mahasiswa/kost`, `resources/views/components/kartu-kost.blade.php`,
+`public/css/kostku.css`, `public/assets/img/hero-kost.svg`,
+`public/assets/img/placeholder-kost.svg`.
+
+**Checklist**
+- [ ] Beranda, pencarian, kartu, dan detail sesuai cakupan desain.
+- [ ] Penyaring dan paginasi tetap berfungsi.
+- [ ] Kost nonaktif tetap terlihat dan diberi penanda.
+- [ ] Tampilan ponsel, desktop, dan keyboard diperiksa.
+- [ ] Review dan commit dengan pesan `design: beranda dan detail kost`.
+
+**Larangan khusus:** jangan mengubah PDM, status, use case, data yang ada,
+atau memasang paket baru.

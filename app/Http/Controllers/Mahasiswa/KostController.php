@@ -54,9 +54,10 @@ class KostController extends Controller
             $filter = [];
         }
 
+        $hasilPencarian = $request->query() !== [];
         $query = Kost::query()
             ->whereIn('status_kost', ['terverifikasi', 'nonaktif'])
-            ->with(['foto' => fn ($q) => $q->where('foto_utama', 1)]);
+            ->with(['foto' => fn ($q) => $q->orderByDesc('foto_utama')->orderBy('id_foto')]);
 
         if (isset($filter['cari']) && $filter['cari'] !== '') {
             // Escape wildcard LIKE agar teks yang dicari tetap literal.
@@ -85,12 +86,21 @@ class KostController extends Controller
             $query->where('kamar_tersedia', '>', 0);
         }
 
+        $kostPilihan = $hasilPencarian ? collect() : (clone $query)->where('status_kost', 'terverifikasi')
+            ->orderByDesc('dibuat_pada')->orderByDesc('id_kost')->limit(6)->get();
         $daftarKost = $query->orderByDesc('dibuat_pada')->orderByDesc('id_kost')->paginate(9)->withQueryString();
+        // Siapkan data kartu di controller agar Blade hanya menampilkan hasilnya.
+        foreach ($daftarKost->getCollection()->concat($kostPilihan) as $kost) {
+            $foto = $kost->foto->first();
+            $kost->foto_kartu = $foto ? asset('storage/'.$foto->lokasi_berkas) : asset('assets/img/placeholder-kost.svg');
+            $meter = (int) round((float) $kost->jarak_km * 1000);
+            $kost->jarak_kartu = $meter < 1000 ? $meter.' m' : rtrim(rtrim(number_format($meter / 1000, 3, ',', ''), '0'), ',').' km';
+        }
         $fasilitas = Fasilitas::orderBy('nama_fasilitas')->get();
 
         $pesanFilter = $validator->errors();
 
-        return view('mahasiswa.kost.index', compact('daftarKost', 'fasilitas', 'filter', 'pesanFilter'));
+        return view('mahasiswa.kost.index', compact('daftarKost', 'kostPilihan', 'fasilitas', 'filter', 'pesanFilter', 'hasilPencarian'));
     }
 
     public function show(int $id)
@@ -102,7 +112,16 @@ class KostController extends Controller
 
         $meter = (int) round((float) $kost->jarak_km * 1000);
         $jarak = $meter < 1000 ? $meter.' m' : rtrim(rtrim(number_format($meter / 1000, 3, ',', ''), '0'), ',').' km';
+        $fotoUtama = $kost->foto->sortByDesc('foto_utama')->first();
+        $ikonTersedia = ['bootstrap/icons/snow.svg', 'bootstrap/icons/wifi.svg', 'lucide/icons/bath.svg', 'lucide/icons/bed-double.svg', 'bootstrap/icons/door-closed.svg', 'bootstrap/icons/lamp.svg', 'bootstrap/icons/fan.svg', 'lucide/icons/refrigerator.svg'];
+        foreach ($kost->fasilitas as $fasilitas) {
+            $fasilitas->ikon_url = in_array($fasilitas->ikon, $ikonTersedia, true) ? asset('assets/ikon/'.$fasilitas->ikon) : null;
+        }
+        foreach ($kost->ulasan as $ulasan) {
+            $ulasan->inisial = mb_strtoupper(mb_substr($ulasan->pengguna->nama_pengguna, 0, 1));
+            $ulasan->tanggal_tampil = $ulasan->dibuat_pada->locale('id')->translatedFormat('d M Y');
+        }
 
-        return view('mahasiswa.kost.show', compact('kost', 'jarak'));
+        return view('mahasiswa.kost.show', compact('kost', 'jarak', 'fotoUtama'));
     }
 }
