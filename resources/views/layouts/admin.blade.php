@@ -27,7 +27,7 @@
             <button type="button" class="btn-close d-lg-none" data-bs-dismiss="offcanvas" data-bs-target="#menu-dasbor" aria-label="Tutup menu"></button>
         </div>
         <div class="sidebar-wrapper p-3">
-            <p class="small text-body-secondary mb-2">Menu {{ auth()->user()->peran }}</p>
+            <p class="small text-body-secondary mb-2">Menu {{ ucfirst(auth()->user()->peran) }}</p>
             <nav aria-label="Menu berdasarkan peran">
                 <ul class="nav nav-pills flex-column gap-1">
                     @if (auth()->user()->peran === 'admin')

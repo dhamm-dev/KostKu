@@ -136,8 +136,8 @@ class PemesananController extends Controller
                 return 'tidak_tersedia';
             }
 
-            // Hitung dalam sen agar perkalian harga desimal tidak memakai float.
-            $hargaSen = (int) str_replace('.', '', $kost->harga_bulanan);
+            // Harga dari database bisa berupa angka tanpa desimal; bulatkan ke sen.
+            $hargaSen = (int) round((float) $kost->harga_bulanan * 100);
             $totalSen = $hargaSen * (int) $data['durasi_bulan'];
             if ($totalSen > 999999999999) {
                 return 'terlalu_besar';

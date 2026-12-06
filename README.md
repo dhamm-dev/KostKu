@@ -4,55 +4,108 @@ Sistem pencarian dan pemesanan kost mahasiswa berbasis Laravel, Blade, dan Boots
 
 ## Status proyek
 
-Part 0 menyiapkan halaman uji, konfigurasi database lokal, serta aset Bootstrap dan AdminLTE di `public/assets`. Halaman utama saat ini hanya menampilkan **KOSTKU berjalan**. Database dan model aplikasi dijadwalkan pada Part 1; fitur pemesanan dan autentikasi belum dibuat.
+Aplikasi sudah mencakup alur lengkap: registrasi dan masuk, pencarian kost, pengajuan survei, pemesanan kamar, unggah bukti DP, validasi admin, status pemesanan, dan ulasan. Rencana dan papan kemajuan ada di `planning.md`. File itu diperbarui oleh pemilik proyek, bukan oleh agen.
 
-Rencana dan kemajuan proyek ada di `planning.md`. File itu diperbarui oleh pemilik proyek.
+Versi yang dipakai saat pengujian terakhir:
 
-## Lingkungan yang dipakai
-
-- PHP CLI 8.5.12 dengan ekstensi `pdo_mysql` aktif.
-- Laravel 13.44.1; proyek mensyaratkan PHP 8.3 atau lebih baru.
-- Composer dan MariaDB XAMPP.
-- Bootstrap 5 dan AdminLTE tersedia sebagai aset lokal; tidak memerlukan build Vite.
+- PHP CLI 8.5.12 dengan ekstensi `pdo_mysql`.
+- Laravel 13.44.1. Proyek mensyaratkan PHP 8.3 atau lebih baru.
+- MariaDB XAMPP dengan database lokal `kostku`.
+- Bootstrap 5 dan AdminLTE sebagai aset lokal. Tidak perlu Vite atau NPM.
 
 ## Menyiapkan proyek untuk anggota tim
 
-1. Clone repository dan buka folder proyek di terminal.
-2. Jalankan `composer install` untuk memasang dependensi PHP sesuai `composer.lock`.
-3. Jika belum ada file `.env`, salin `.env.example` menjadi `.env`:
+1. Clone repository, lalu buka folder proyek di terminal.
+2. Jalankan `composer install`.
+3. Jika belum ada `.env`, salin `.env.example` menjadi `.env`.
+4. Periksa `APP_KEY`. Hanya jalankan `php artisan key:generate` jika nilainya kosong. Jangan bagikan `.env` atau `APP_KEY`.
+5. Nyalakan MariaDB XAMPP, lalu buat database lokal:
 
    ```bash
-   cp .env.example .env
+   /opt/lampp/bin/mysql -u root -e "CREATE DATABASE IF NOT EXISTS kostku CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;"
    ```
 
-4. Periksa `APP_KEY` di `.env` secara lokal. **Hanya jika kosong**, jalankan `php artisan key:generate`. Jangan bagikan kunci tersebut. Kunci yang sudah ada jangan diganti karena data yang terenkripsi dengan kunci lama dapat menjadi tidak terbaca.
-5. Nyalakan MariaDB XAMPP di laptop masing-masing, lalu buat database lokal seperti petunjuk di bawah.
-6. Dari folder proyek, jalankan `php artisan serve`, lalu buka alamat yang ditampilkan, biasanya `http://127.0.0.1:8000`.
+6. Sesuaikan `.env` dengan database lokal. Contoh yang dipakai proyek ini:
 
-## Database lokal setiap anggota
+   ```dotenv
+   DB_CONNECTION=mysql
+   DB_HOST=127.0.0.1
+   DB_PORT=3306
+   DB_DATABASE=kostku
+   DB_USERNAME=root
+   DB_PASSWORD=
+   SESSION_DRIVER=file
+   CACHE_STORE=file
+   QUEUE_CONNECTION=sync
+   ```
 
-GitHub menyimpan kode proyek, bukan isi database di laptop anggota tim. Setiap anggota perlu memiliki MariaDB yang berjalan dan membuat database lokal `kostku` sendiri. Di Linux dengan MariaDB XAMPP pada `/opt/lampp` serta akun lokal `root` tanpa kata sandi, jalankan:
+7. Isi tabel dan data contoh:
 
-```bash
-/opt/lampp/bin/mysql -u root -e "CREATE DATABASE IF NOT EXISTS kostku CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;"
-```
+   ```bash
+   php artisan migrate:fresh --seed
+   ```
 
-Perintah tersebut tidak menghapus database yang sudah ada. Periksa bahwa `.env` sesuai dengan server lokal. Contoh `.env.example` menggunakan:
+   Perintah ini menghapus seluruh isi database yang terhubung. Jangan dijalankan pada database yang berisi data penting.
 
-```dotenv
-DB_CONNECTION=mysql
-DB_HOST=127.0.0.1
-DB_PORT=3306
-DB_DATABASE=kostku
-DB_USERNAME=root
-DB_PASSWORD=
-SESSION_DRIVER=file
-CACHE_STORE=file
-QUEUE_CONNECTION=sync
-```
+8. Tautkan folder penyimpanan publik agar foto kost dapat ditampilkan:
 
-Jika lokasi XAMPP atau kredensial lokal berbeda, sesuaikan perintah dan `.env` di laptop masing-masing. Jangan kirim `.env`, kata sandi, atau `APP_KEY` ke GitHub atau chat. `root` tanpa kata sandi dalam contoh ini hanya untuk lingkungan lokal, bukan produksi.
+   ```bash
+   php artisan storage:link
+   ```
 
-Part 0 tidak membuat tabel aplikasi. Migration dan seeder KOSTKU baru disiapkan pada Part 1, jadi jangan jalankan migration bawaan untuk setup Part 0. Setelah Part 1 selesai dan disetujui, ikuti petunjuk Part 1 untuk membuat tabel dan data contoh. Perintah `migrate:fresh` menghapus seluruh tabel di database yang terhubung; jangan jalankan pada database yang berisi data penting.
+   Jika `public/storage` sudah ada, langkah ini boleh dilewati.
 
-`composer setup` tidak membuat kunci aplikasi, menjalankan migration, atau menjalankan NPM, tetapi tetap menjalankan `composer install`. Jangan menjalankan `composer create-project` di proyek yang sudah ada.
+9. Jalankan server:
+
+   ```bash
+   php artisan serve
+   ```
+
+   Buka alamat yang ditampilkan, biasanya `http://127.0.0.1:8000`.
+
+`composer setup` tidak membuat kunci aplikasi, menjalankan migration, atau menjalankan NPM. Perintah itu hanya menjalankan `composer install`.
+
+## Akun demo
+
+Semua akun contoh memakai kata sandi `kostku-demo-123`.
+
+| Peran | Email |
+|---|---|
+| Admin | `admin@example.test` |
+| Pemilik kost 1 | `pemilik1@example.test` |
+| Pemilik kost 2 | `pemilik2@example.test` |
+| Mahasiswa 1 | `mahasiswa1@example.test` |
+| Mahasiswa 2 | `mahasiswa2@example.test` |
+
+## Fitur yang tersedia
+
+- Mahasiswa dapat mencari dan menyaring kost, melihat detail kost, mengajukan survei, memesan kamar, mengunggah bukti DP, melihat status pemesanan, dan menulis ulasan.
+- Pemilik dapat mendaftarkan kost, mengelola data kost dan kuota, menanggapi survei, serta menyetujui atau menolak pemesanan.
+- Admin dapat memverifikasi kost, memvalidasi bukti DP, dan mengelola fasilitas.
+- Halaman 403 dan 404 memakai tampilan sederhana dengan gaya KOSTKU.
+
+## Data demo dari seeder
+
+Seeder membuat lima akun, lima fasilitas, enam kost dengan beberapa status, satu foto utama per kost, dua pengajuan survei, tiga pemesanan, dan satu ulasan. Foto demo ditulis ke `storage/app/public/foto-kost` saat seeding, jadi `php artisan storage:link` perlu sudah dijalankan. Kost `Kost Contoh 3` berstatus `menunggu`, `Kost Contoh 6` berstatus `nonaktif`, dan sisanya `terverifikasi`.
+
+## Hasil uji alur lengkap
+
+Pengujian dilakukan setelah menjalankan `migrate:fresh --seed`, dengan server Laravel di `http://127.0.0.1:8014`.
+
+1. Masuk sebagai `pemilik1@example.test`, lalu daftarkan kost bernama **Kost Uji Alur Part 12**. Kost berhasil tersimpan berstatus `menunggu`.
+2. Masuk sebagai `admin@example.test`, buka **Verifikasi kost**, tinjau kost tersebut, lalu verifikasi. Status berubah menjadi `terverifikasi`.
+3. Masuk sebagai `mahasiswa1@example.test`, cari kost tersebut dari beranda, buka detailnya, lalu ajukan survei untuk 7 Des 2026 pukul 10.00. Pengajuan tampil di **Survei saya** dengan status `menunggu`.
+4. Dari detail kost yang sama, pesan kamar selama 2 bulan. Total `Rp 1.500.000,00` dihitung server dan tampil dengan status `menunggu_respon`.
+5. Masuk kembali sebagai pemilik, buka **Pemesanan**, lalu setujui pesanan tersebut. Status berubah menjadi `menunggu_pembayaran`.
+6. Masuk sebagai mahasiswa, buka status pemesanan, lalu unggah bukti DP contoh berupa PNG. Status berubah menjadi `menunggu_validasi`.
+7. Masuk sebagai admin, buka bukti pembayaran, lalu validasi. Status berubah menjadi `dibayar`. Kamar kost berkurang dari 3 menjadi 2 dan tidak menjadi negatif.
+8. Masuk sebagai mahasiswa, buka pesanan yang sudah dibayar, lalu tulis ulasan bernilai 5. Ulasan berhasil tersimpan dan tautan **Tulis ulasan** tidak lagi tampil.
+
+Halaman 403 diperiksa dengan membuka `/admin` sebagai mahasiswa. Halaman 404 diperiksa dengan membuka `/kost/999999`. Keduanya menampilkan pesan bahasa Indonesia dan tidak memiliki luapan horizontal pada layar ponsel.
+
+## Catatan
+
+- KOSTKU memakai tiga peran tetap: `admin`, `mahasiswa`, dan `pemilik`. Pendaftaran web hanya menyediakan `mahasiswa` dan `pemilik`.
+- Status tidak boleh ditambah di luar daftar pada `planning.md`.
+- Folder `referensi/` berisi acuan desain milik pengguna dan tidak dipakai sebagai aset aplikasi.
+- Kode disimpan per part. GitHub tidak menyimpan isi database lokal anggota.
