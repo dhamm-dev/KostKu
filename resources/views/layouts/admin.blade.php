@@ -16,11 +16,7 @@
             <button class="btn btn-outline-secondary d-lg-none me-2" type="button" data-bs-toggle="offcanvas" data-bs-target="#menu-dasbor" aria-controls="menu-dasbor">Menu</button>
             <div class="ms-auto dropdown">
                 <button class="btn btn-outline-secondary dropdown-toggle d-inline-flex align-items-center gap-2" type="button" id="menu-profil-dasbor" data-bs-toggle="dropdown" aria-expanded="false">
-                    @if (auth()->user()->foto_profil)
-                        <img src="{{ asset('storage/'.auth()->user()->foto_profil) }}" alt="" class="kk-avatar-nav">
-                    @else
-                        <span class="kk-avatar-nav" aria-hidden="true">{{ mb_strtoupper(mb_substr(auth()->user()->nama_pengguna, 0, 1)) }}</span>
-                    @endif
+                    <span class="kk-avatar-nav" aria-hidden="true">{{ mb_strtoupper(mb_substr(auth()->user()->nama_pengguna, 0, 1)) }}</span>
                     <span class="dasbor-nama">{{ auth()->user()->nama_pengguna }}</span>
                 </button>
                 <ul class="dropdown-menu dropdown-menu-end kk-dropdown-menu" aria-labelledby="menu-profil-dasbor">

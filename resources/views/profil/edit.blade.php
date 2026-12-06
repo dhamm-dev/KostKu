@@ -16,16 +16,12 @@
                 </div>
             @endif
 
-            <form method="POST" action="{{ route('profil.update') }}" enctype="multipart/form-data" class="{{ $pengguna->peran === 'mahasiswa' ? 'kk-form-kost' : 'card card-body shadow-sm' }}">
+            <form method="POST" action="{{ route('profil.update') }}" class="{{ $pengguna->peran === 'mahasiswa' ? 'kk-form-kost' : 'card card-body shadow-sm' }}">
                 @csrf
                 @method('PUT')
 
                 <div class="d-flex flex-wrap align-items-center gap-3 mb-4 pb-3 border-bottom">
-                    @if ($pengguna->foto_profil)
-                        <img src="{{ asset('storage/'.$pengguna->foto_profil) }}" alt="Foto profil {{ $pengguna->nama_pengguna }}" class="kk-avatar" style="width:64px;height:64px;">
-                    @else
-                        <span class="kk-avatar fs-4" style="width:64px;height:64px;" aria-hidden="true">{{ mb_strtoupper(mb_substr($pengguna->nama_pengguna, 0, 1)) }}</span>
-                    @endif
+                    <span class="kk-avatar fs-4" style="width:64px;height:64px;" aria-hidden="true">{{ mb_strtoupper(mb_substr($pengguna->nama_pengguna, 0, 1)) }}</span>
                     <div>
                         <div class="fw-bold fs-5">{{ $pengguna->nama_pengguna }}</div>
                         <div class="small text-body-secondary">{{ $pengguna->email }} · Peran: {{ ucfirst($pengguna->peran) }}</div>
@@ -48,12 +44,6 @@
                     <div class="col-12 col-md-6">
                         <label for="email_tampil" class="form-label fw-semibold">Email</label>
                         <input id="email_tampil" type="email" class="form-control {{ $pengguna->peran === 'mahasiswa' ? 'kk-field' : '' }}" value="{{ $pengguna->email }}" disabled readonly>
-                    </div>
-
-                    <div class="col-12 col-md-6">
-                        <label for="foto_profil" class="form-label fw-semibold">Foto Profil (opsional)</label>
-                        <input id="foto_profil" name="foto_profil" type="file" class="form-control {{ $pengguna->peran === 'mahasiswa' ? 'kk-field' : '' }}" accept=".jpg,.jpeg,.png,.webp">
-                        <div class="form-text">JPG, PNG, atau WebP, maksimal 2 MB.</div>
                     </div>
 
                     <div class="col-12 pt-2 border-top mt-3">

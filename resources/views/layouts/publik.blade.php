@@ -47,11 +47,7 @@
                         @endif
                         <div class="dropdown">
                             <button class="btn kk-profil-btn dropdown-toggle d-inline-flex align-items-center gap-2" type="button" id="menu-profil-pengguna" data-bs-toggle="dropdown" aria-expanded="false">
-                                @if (auth()->user()->foto_profil)
-                                    <img src="{{ asset('storage/'.auth()->user()->foto_profil) }}" alt="" class="kk-avatar-nav">
-                                @else
-                                    <span class="kk-avatar-nav" aria-hidden="true">{{ mb_strtoupper(mb_substr(auth()->user()->nama_pengguna, 0, 1)) }}</span>
-                                @endif
+                                <span class="kk-avatar-nav" aria-hidden="true">{{ mb_strtoupper(mb_substr(auth()->user()->nama_pengguna, 0, 1)) }}</span>
                                 <span class="publik-nama text-truncate">{{ auth()->user()->nama_pengguna }}</span>
                             </button>
                             <ul class="dropdown-menu dropdown-menu-end kk-dropdown-menu" aria-labelledby="menu-profil-pengguna">
