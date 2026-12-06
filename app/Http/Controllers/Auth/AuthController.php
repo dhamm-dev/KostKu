@@ -43,7 +43,10 @@ class AuthController extends Controller
 
         $request->session()->regenerate();
 
-        return $this->tujuan(Auth::user()->peran);
+        // Kembali ke halaman tujuan sebelum login, misalnya detail kost.
+        $tujuan = $this->tujuan(Auth::user()->peran)->getTargetUrl();
+
+        return redirect()->intended($tujuan);
     }
 
     public function registerForm()
@@ -97,7 +100,9 @@ class AuthController extends Controller
         Auth::login($pengguna);
         $request->session()->regenerate();
 
-        return $this->tujuan($pengguna->peran);
+        $tujuan = $this->tujuan($pengguna->peran)->getTargetUrl();
+
+        return redirect()->intended($tujuan);
     }
 
     public function logout(Request $request)

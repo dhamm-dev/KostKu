@@ -30,7 +30,18 @@ class PemesananController extends Controller
             ->where('id_pengguna', $request->user()->id_pengguna)
             ->whereKey($id)->firstOrFail();
 
-        return view('mahasiswa.pemesanan.show', compact('pemesanan'));
+        $langkah = [
+            'menunggu_respon' => 'Menunggu respon',
+            'menunggu_pembayaran' => 'Menunggu pembayaran',
+            'menunggu_validasi' => 'Menunggu validasi',
+            'dibayar' => 'Dibayar',
+        ];
+        $kunciLangkah = array_keys($langkah);
+        $tahapAktif = in_array($pemesanan->status_pemesanan, $kunciLangkah, true)
+            ? array_search($pemesanan->status_pemesanan, $kunciLangkah, true)
+            : -1;
+
+        return view('mahasiswa.pemesanan.show', compact('pemesanan', 'langkah', 'tahapAktif'));
     }
 
     public function unggahBukti(Request $request, int $id)

@@ -73,6 +73,29 @@
 .kk-panel-aksi{background:var(--kk-surface);border-radius:var(--kk-r-lg);padding:1.5rem;box-shadow:var(--kk-shadow)}
 .kk-panel-aksi .btn{min-height:44px}
 .kk-ulasan{background:var(--kk-tan);border-radius:var(--kk-r-lg)}
+.kk-auth{background:var(--kk-bg)}
+.kk-auth-brand{display:inline-block;color:var(--kk-ink);font-weight:800;font-size:1.35rem;text-decoration:none;margin-bottom:1rem}
+.kk-auth-card{max-width:440px;margin-inline:auto;background:var(--kk-surface);border-radius:var(--kk-r-xl);padding:2rem;box-shadow:var(--kk-shadow)}
+.kk-auth-card .btn{min-height:44px}
+.kk-pilihan-peran{background:var(--kk-field);border:2px solid var(--kk-field);border-radius:var(--kk-r-md);cursor:pointer}
+.kk-pilihan-peran:hover{border-color:var(--kk-ink)}
+input[type="radio"]:checked + .kk-pilihan-peran{border-color:var(--kk-ink);background:var(--kk-tan)}
+input[type="radio"]:focus-visible + .kk-pilihan-peran{outline:3px solid var(--kk-ink);outline-offset:2px}
+.kk-form-kost{background:var(--kk-surface);border-radius:var(--kk-r-xl);padding:1.5rem;box-shadow:var(--kk-shadow)}
+.kk-rangkum-kost{background:var(--kk-tan);border-radius:var(--kk-r-lg);padding:1rem}
+.kk-rangkum-kost img{width:96px;height:72px;object-fit:cover;border-radius:var(--kk-r-sm)}
+.kk-tahap{display:grid;grid-template-columns:1fr;gap:.5rem;list-style:none;padding:0;margin:0}
+.kk-tahap li{border-radius:var(--kk-r-sm);padding:.75rem;font-size:.875rem;font-weight:600;background:var(--kk-sand);color:var(--kk-muted)}
+.kk-tahap li.selesai{background:var(--kk-ink);color:var(--kk-bg)}
+.kk-tahap li.aktif{outline:2px solid var(--kk-ink);color:var(--kk-ink);font-weight:800}
+@media(min-width:576px){.kk-tahap{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.kk-bintang-input{display:flex;flex-direction:row-reverse;justify-content:flex-end;flex-wrap:wrap;gap:.25rem}
+.kk-bintang-input input{position:absolute;opacity:0;width:1px;height:1px}
+.kk-bintang-input label{font-size:2rem;line-height:1;color:var(--kk-line);cursor:pointer;padding:.25rem}
+.kk-bintang-input input:checked ~ label,
+.kk-bintang-input label:hover,
+.kk-bintang-input label:hover ~ label{color:var(--kk-star)}
+.kk-bintang-input input:focus-visible + label{outline:3px solid var(--kk-ink);outline-offset:2px}
 .kk-avatar{display:inline-flex;align-items:center;justify-content:center;width:2.75rem;height:2.75rem;border-radius:50%;background:var(--kk-sand);font-weight:700}
 .kk-bintang{color:var(--kk-star)}
 .kk-panel-filter{background:var(--kk-surface);border-radius:var(--kk-r-lg);padding:1rem;box-shadow:var(--kk-shadow-sm)}

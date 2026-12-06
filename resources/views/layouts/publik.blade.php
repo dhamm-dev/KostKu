@@ -28,7 +28,7 @@
                     </li>
                     @if (! auth()->check() || auth()->user()->peran === 'mahasiswa')
                         <li class="nav-item">
-                            <a class="nav-link" href="{{ url('/') }}">Cari Kost</a>
+                            <a class="nav-link" href="{{ url('/?hasil=1') }}">Cari Kost</a>
                         </li>
                     @endif
                 </ul>
@@ -67,7 +67,7 @@
                     <a href="{{ url('/') }}">Beranda</a>
                 @endif
                 @if (! auth()->check() || auth()->user()->peran === 'mahasiswa')
-                    <a href="{{ url('/') }}">Cari Kost</a>
+                    <a href="{{ url('/?hasil=1') }}">Cari Kost</a>
                 @endif
                 <span>Proyek UAS Kelompok 1</span>
             </div>

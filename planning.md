@@ -714,3 +714,40 @@ kost dengan `referensi/DESIGN.md`.
 
 **Larangan khusus:** jangan mengubah PDM, status, use case, data yang ada,
 atau memasang paket baru.
+
+### Tahap C — Autentikasi, survei, pemesanan, dan ulasan
+
+**Tujuan:** menyesuaikan tampilan halaman masuk, registrasi, survei,
+pemesanan, status pemesanan, dan ulasan dengan `referensi/DESIGN.md`,
+tanpa mengubah fungsi atau alur status.
+
+**Dikerjakan**
+- Sesuaikan kartu login dan registrasi, kolom, tombol, serta pilihan peran.
+- Sesuaikan formulir dan daftar survei dengan kartu dan `badge-status`.
+- Sesuaikan formulir dan daftar pemesanan, garis langkah status, serta
+  formulir bukti DP.
+- Ubah input nilai ulasan menjadi lima radio berbentuk bintang yang dapat
+  dipakai dengan keyboard.
+- Pertahankan validasi server, kepemilikan data, dan alur status yang sudah ada.
+- Uji tampilan ponsel dan desktop serta navigasi keyboard.
+
+**Boleh disentuh:** `resources/views/auth/layout.blade.php`,
+`resources/views/auth/login.blade.php`, `resources/views/auth/register.blade.php`,
+`resources/views/mahasiswa/survei`,
+`resources/views/mahasiswa/pemesanan`,
+`resources/views/mahasiswa/ulasan/create.blade.php`,
+`resources/views/layouts/publik.blade.php`,
+`app/Http/Controllers/Auth/AuthController.php`,
+`app/Http/Controllers/Mahasiswa/PemesananController.php`,
+`app/Http/Controllers/Mahasiswa/UlasanController.php`,
+`public/css/kostku.css`.
+
+**Checklist**
+- [ ] Login dan registrasi sesuai desain tanpa pilihan admin.
+- [ ] Survei, pemesanan, status, dan ulasan sesuai cakupan desain.
+- [ ] Garis langkah status dan input bintang dapat dipakai dengan keyboard.
+- [ ] Fungsi, validasi, status, PDM, dan data yang ada tidak berubah.
+- [ ] Review dan commit dengan pesan `design: autentikasi dan alur mahasiswa`.
+
+**Larangan khusus:** jangan menambah use case, status, notifikasi, paket baru,
+atau mengubah aturan bisnis yang sudah ditetapkan.
