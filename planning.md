@@ -619,15 +619,29 @@ Format tiap part: tujuan, use case, file yang boleh disentuh, checklist selesai,
 **Dikerjakan**
 - Uji manual alur lengkap dan catat hasilnya di README: pemilik daftar kost → admin verifikasi → mahasiswa cari → survei → pesan → pemilik setuju → unggah DP → admin validasi → status `dibayar` → ulasan.
 - Rapikan pesan error, halaman 403/404 sederhana, dan teks antarmuka.
-- Seeder demo berisi data yang cukup untuk presentasi.
+- Seeder tidak membuat kost demo, foto kost demo, survei demo, pemesanan demo,
+  atau ulasan demo. Akun dan fasilitas awal tetap tersedia.
 - Perbarui README: cara instalasi, akun demo, daftar fitur.
+- Lakukan pembersihan satu kali terhadap data kost uji yang disetujui pengguna,
+  termasuk data foto, hubungan fasilitas, survei, pemesanan, dan ulasan terkait.
+- Pertahankan akun, fasilitas, serta data kost asli.
+- Penghapusan dilakukan berdasarkan daftar ID dan nama yang telah ditampilkan
+  kepada pengguna dan disetujui sebelum pelaksanaan.
+- Berkas fisik foto dan bukti pembayaran uji boleh dihapus setelah dipastikan
+  tidak digunakan oleh data lain.
+- Pembersihan ini tidak menambahkan fitur hapus kost di aplikasi. Aturan bahwa
+  pemilik tidak dapat menghapus kost tetap berlaku.
+- Pengguna menyetujui pembersihan tanpa membuat cadangan.
+- Periksa MariaDB `kostku` dan SQLite sementara. Jika SQLite sementara tidak
+  ditemukan, laporkan dan lanjutkan hanya pada database yang tersedia.
 
 **Boleh disentuh:** `README.md`, seeder, pesan validasi, `resources/views/errors`, perbaikan bug kecil pada file part sebelumnya (wajib dilaporkan satu per satu).
 
 **Checklist**
 - [ ] Seluruh alur lulus uji manual
 - [ ] Tidak ada fitur di luar 15 use case
-- [ ] `php artisan migrate:fresh --seed` menghasilkan data demo yang bersih
+- [ ] Seeder pada database uji yang terpisah menghasilkan akun dan fasilitas
+      awal tanpa membuat data kost demo.
 - [ ] README lengkap
 - [ ] Commit `part-12`
 

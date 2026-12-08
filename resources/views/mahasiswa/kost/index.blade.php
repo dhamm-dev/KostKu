@@ -14,7 +14,7 @@
                 </div>
             </div>
             <div class="col-12 col-lg-7">
-                <img class="kk-hero-gambar" src="{{ asset('assets/img/hero-kost.svg') }}" alt="Ilustrasi bangunan kost" width="720" height="480" fetchpriority="high">
+                <img class="kk-hero-gambar" src="{{ asset('assets/img/hero.jpg') }}" alt="Kamar kost yang nyaman" width="720" height="540" fetchpriority="high">
             </div>
         </section>
     @else

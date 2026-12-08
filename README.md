@@ -39,13 +39,13 @@ Versi yang dipakai saat pengujian terakhir:
    QUEUE_CONNECTION=sync
    ```
 
-7. Isi tabel dan data contoh:
+7. Untuk database baru yang masih kosong, buat tabel dan data awal:
 
    ```bash
-   php artisan migrate:fresh --seed
+   php artisan migrate --seed
    ```
 
-   Perintah ini menghapus seluruh isi database yang terhubung. Jangan dijalankan pada database yang berisi data penting.
+   Seeder ini ditujukan untuk database baru. Jangan menjalankannya ulang pada database yang sudah berisi akun atau fasilitas, karena data tersebut dapat berbenturan. Perintah `php artisan migrate:fresh --seed` menghapus seluruh isi database yang terhubung; jangan jalankan pada database yang berisi data penting.
 
 8. Tautkan folder penyimpanan publik agar foto kost dapat ditampilkan:
 
@@ -84,9 +84,9 @@ Semua akun contoh memakai kata sandi `kostku-demo-123`.
 - Admin dapat memverifikasi kost, memvalidasi bukti DP, dan mengelola fasilitas.
 - Halaman 403 dan 404 memakai tampilan sederhana dengan gaya KOSTKU.
 
-## Data demo dari seeder
+## Data awal dari seeder
 
-Seeder membuat lima akun, lima fasilitas, enam kost dengan beberapa status, satu foto utama per kost, dua pengajuan survei, tiga pemesanan, dan satu ulasan. Foto demo ditulis ke `storage/app/public/foto-kost` saat seeding, jadi `php artisan storage:link` perlu sudah dijalankan. Kost `Kost Contoh 3` berstatus `menunggu`, `Kost Contoh 6` berstatus `nonaktif`, dan sisanya `terverifikasi`.
+Seeder membuat lima akun contoh dan enam fasilitas awal. Seeder tidak membuat kost, foto kost, survei, pemesanan, atau ulasan contoh. Akun dan fasilitas yang sudah ada tidak berubah saat data kost uji dibersihkan.
 
 ## Hasil uji alur lengkap
 

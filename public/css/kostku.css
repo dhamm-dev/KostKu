@@ -71,7 +71,7 @@
 
 .kk-hero{min-height:24rem}
 .kk-hero-teks{max-width:32rem;font-size:1.1rem}
-.kk-hero-gambar{display:block;width:100%;height:auto}
+.kk-hero-gambar{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:var(--kk-r-xl)}
 .kk-pencarian{position:relative;margin-top:1.5rem}
 .kk-pencarian .form-label{font-weight:600}
 .kk-pencarian .btn{min-height:44px}
