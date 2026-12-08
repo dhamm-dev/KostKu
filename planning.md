@@ -634,6 +634,28 @@ Format tiap part: tujuan, use case, file yang boleh disentuh, checklist selesai,
 - Pengguna menyetujui pembersihan tanpa membuat cadangan.
 - Periksa MariaDB `kostku` dan SQLite sementara. Jika SQLite sementara tidak
   ditemukan, laporkan dan lanjutkan hanya pada database yang tersedia.
+- Impor satu kali 10 data kost dari folder
+  `Downloads/data_kos_telang_indah_10_lengkap`, beserta masing-masing fotonya,
+  ke database MariaDB `kostku`.
+- Setiap kost dihubungkan dengan akun pemilik yang berbeda. Dua akun pemilik
+  yang sudah ada boleh diubah email dan kata sandinya; buat delapan akun
+  pemilik tambahan. Gunakan email `@email.com` dan kata sandi sesuai pola
+  yang disetujui pengguna. Simpan kata sandi dalam bentuk hash.
+- Nama dan nomor telepon pemilik boleh dibuat sebagai data sementara.
+  Nomor telepon diawali dengan `08`.
+- Jumlah kamar boleh diisi secara acak antara 10 sampai 25. Semua kamar
+  dicatat tersedia dan tidak dibuat pemesanan atau data penghuni.
+- Kategori dan fasilitas boleh diisi secara acak sebagai data sementara.
+  Harga kost dengan AC antara Rp1.000.000 dan Rp1.300.000 per bulan;
+  harga kost tanpa AC antara Rp400.000 dan Rp900.000 per bulan.
+- Cantumkan dalam deskripsi bahwa nama dan kontak pemilik, harga, kategori,
+  fasilitas, jumlah kamar, dan ketersediaan merupakan data sementara yang
+  perlu dikonfirmasi.
+- Foto yang lebih dari 2 MB boleh dikompres. Simpan foto sesuai format
+  sebenarnya di `storage/app/public` dan pastikan tiap kost memiliki satu
+  foto utama.
+- Kost yang baru diimpor berstatus `menunggu` dan mengikuti proses
+  verifikasi admin yang sudah ada. Jangan menambah fitur atau mengubah PDM.
 
 **Boleh disentuh:** `README.md`, seeder, pesan validasi, `resources/views/errors`, perbaikan bug kecil pada file part sebelumnya (wajib dilaporkan satu per satu).
 
@@ -643,6 +665,10 @@ Format tiap part: tujuan, use case, file yang boleh disentuh, checklist selesai,
 - [ ] Seeder pada database uji yang terpisah menghasilkan akun dan fasilitas
       awal tanpa membuat data kost demo.
 - [ ] README lengkap
+- [ ] Sepuluh kost terhubung ke sepuluh akun pemilik berbeda.
+- [ ] Setiap kost memiliki foto utama dan seluruh kamar tercatat tersedia.
+- [ ] Data acak diberi keterangan sebagai data sementara.
+- [ ] Tidak ada pemesanan atau data penghuni yang dibuat oleh impor.
 - [ ] Commit `part-12`
 
 ---
